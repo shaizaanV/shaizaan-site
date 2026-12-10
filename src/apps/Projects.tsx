@@ -51,7 +51,7 @@ export function Projects({ params, setParams, open }: AppProps) {
   if (params) {
     const project = projects.find((p) => p.slug === params);
     return project ? (
-      <ProjectDetail project={project} onBack={() => setParams("")} />
+      <ProjectDetail project={project} onBack={() => setParams("")} open={open} />
     ) : (
       <div className="projects-missing">
         <h2>Project not found</h2>
@@ -114,7 +114,7 @@ export function Projects({ params, setParams, open }: AppProps) {
   );
 }
 
-function ProjectDetail({ project, onBack }: { project: Project; onBack: () => void }) {
+function ProjectDetail({ project, onBack, open }: { project: Project; onBack: () => void; open: AppProps["open"] }) {
   const headingRef = useRef<HTMLHeadingElement>(null);
   useEffect(() => {
     headingRef.current?.focus();
@@ -139,6 +139,11 @@ function ProjectDetail({ project, onBack }: { project: Project; onBack: () => vo
             {project.title}
           </h2>
           <p className="project__hook">{project.hook}</p>
+          {project.launch && (
+            <button type="button" className="bevel primary project__launch" onClick={() => open(project.launch!.app)}>
+              {project.launch.label}
+            </button>
+          )}
         </div>
       </header>
 
@@ -178,6 +183,21 @@ function ProjectDetail({ project, onBack }: { project: Project; onBack: () => vo
           ))}
         </div>
       )}
+
+      {project.sections?.map((section) => (
+        <section key={section.heading} className="project__section">
+          <h3>{section.heading}</h3>
+          {section.paragraphs.map((p, i) =>
+            typeof p === "string" ? (
+              <p key={i}>{p}</p>
+            ) : (
+              <p key={i} className="project__formula bevel-in">
+                {p.formula}
+              </p>
+            )
+          )}
+        </section>
+      ))}
     </article>
   );
 }

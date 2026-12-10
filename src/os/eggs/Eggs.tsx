@@ -13,7 +13,7 @@ const HAPKIDO_MS = 6000;
 const MATCHA_MS = 3600;
 
 const isTyping = (target: EventTarget | null) =>
-  target instanceof HTMLElement && !!target.closest("input, textarea, select, [contenteditable='true']");
+  target instanceof HTMLElement && !!target.closest("input, textarea, select, [contenteditable='true'], [data-typing]");
 
 /** All the hidden stuff. Mounted once, inside the shell. */
 export function Eggs({ active }: { active: boolean }) {

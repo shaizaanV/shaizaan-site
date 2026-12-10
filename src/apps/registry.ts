@@ -12,6 +12,7 @@ import { Readme } from "./Readme";
 import { Terminal } from "./Terminal";
 import { Trash } from "./Trash";
 import { Tv } from "./Tv";
+import { WordleSolver } from "./wordle/WordleSolver";
 
 export interface AppProps {
   /** Route state from the URL hash, e.g. "plant-o-matic" in #projects/plant-o-matic. */
@@ -38,7 +39,7 @@ export interface AppDef {
   component: ComponentType<AppProps>;
 }
 
-export type AppId = "readme" | "projects" | "about" | "tv" | "mail" | "interests" | "jukebox" | "games" | "trash" | "terminal" | "oldsite" | "notfound";
+export type AppId = "readme" | "projects" | "about" | "tv" | "mail" | "interests" | "jukebox" | "games" | "wordle" | "trash" | "terminal" | "oldsite" | "notfound";
 
 // To add an app: add its id to AppId, then add an entry here. Order = desktop/Start menu order.
 export const apps: AppDef[] = [
@@ -50,6 +51,8 @@ export const apps: AppDef[] = [
   { id: "interests", label: "Interests", title: "Interests", icon: "heart", desktop: true, size: { w: 580, h: 480 }, component: Interests },
   { id: "jukebox", label: "Jukebox", title: "Jukebox", icon: "cassette", desktop: true, size: { w: 480, h: 600 }, component: Jukebox },
   { id: "games", label: "Bug Sweeper", title: "Bug Sweeper", icon: "joy", desktop: true, size: { w: 460, h: 600 }, component: BugSweeper },
+  // Opened from its project page (and the Start menu), not the desktop.
+  { id: "wordle", label: "Wordle Solver", title: "Wordle Solver", icon: "tiles", desktop: false, size: { w: 660, h: 700 }, component: WordleSolver },
   { id: "trash", label: "Trash", title: "Trash", icon: "trash", desktop: true, size: { w: 420, h: 340 }, component: Trash },
   // Hidden apps (easter eggs)
   { id: "terminal", label: "Terminal", title: "Terminal", icon: "terminal", desktop: false, menu: false, size: { w: 560, h: 380 }, component: Terminal },

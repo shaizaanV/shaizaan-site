@@ -1,0 +1,322 @@
+/* The root is the size container; the layout lives one level down so @container can restyle it. */
+.wsolver {
+  --mark-gray: var(--lo);
+  --mark-yellow: #e39b2d;
+  --mark-green: var(--title);
+  container-type: inline-size;
+}
+
+.wsolver:focus {
+  outline: none;
+}
+
+.wsolver__grid {
+  --tile: 44px;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  grid-template-areas:
+    "bar bar"
+    "board notes"
+    "status status"
+    "keys keys";
+  gap: 12px 16px;
+  align-items: start;
+}
+
+.wsolver__bar {
+  grid-area: bar;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 6px 16px;
+}
+
+.wsolver__board {
+  grid-area: board;
+}
+
+.wsolver__notes {
+  grid-area: notes;
+}
+
+.wsolver__status {
+  grid-area: status;
+}
+
+.wsolver__keys {
+  grid-area: keys;
+}
+
+.wsolver__modes,
+.wsolver__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.wsolver__bar .bevel {
+  padding: 3px 10px !important;
+  font-size: 14px;
+}
+
+.wsolver__modes .bevel[aria-pressed="true"] {
+  background: var(--paper);
+}
+
+.wsolver__actions .bevel:disabled {
+  color: var(--muted);
+}
+
+/* ---------- board ---------- */
+
+.wsolver__board {
+  display: grid;
+  gap: 5px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.wsolver__row {
+  display: grid;
+  grid-template-columns: repeat(5, var(--tile)) 56px;
+  gap: 5px;
+  align-items: center;
+}
+
+.wsolver__tile {
+  display: grid;
+  place-items: center;
+  width: var(--tile);
+  height: var(--tile);
+  padding: 0;
+  border: 0;
+  background: var(--paper);
+  box-shadow: inset 2px 2px 0 var(--lo), inset -2px -2px 0 var(--chrome);
+  color: var(--ink);
+  font-family: var(--f-display);
+  font-size: calc(var(--tile) * 0.5);
+  line-height: 1;
+  text-transform: uppercase;
+}
+
+.wsolver__tile.is-filled {
+  box-shadow: inset 0 0 0 2px var(--ink);
+}
+
+.wsolver__tile[data-mark] {
+  box-shadow: inset -2px -2px 0 rgb(0 0 0 / 0.3), inset 2px 2px 0 rgb(255 255 255 / 0.35), 0 0 0 1px var(--ink);
+}
+
+.wsolver__tile[data-mark="0"] {
+  background: var(--mark-gray);
+  color: var(--hi);
+}
+
+.wsolver__tile[data-mark="1"] {
+  background: var(--mark-yellow);
+  color: var(--ink);
+}
+
+.wsolver__tile[data-mark="2"] {
+  background: var(--mark-green);
+  color: var(--title-ink);
+}
+
+/* colours land left to right when a guess is submitted */
+.wsolver__row.is-done .wsolver__tile {
+  transition: background-color 0.18s, color 0.18s;
+  transition-delay: calc(var(--i) * 70ms);
+}
+
+button.wsolver__tile:hover {
+  filter: brightness(1.1);
+}
+
+button.wsolver__tile:focus-visible {
+  outline-offset: 2px;
+}
+
+.wsolver__left {
+  font-family: var(--f-display);
+  font-size: 10px;
+  color: var(--muted);
+}
+
+/* ---------- solver notes ---------- */
+
+.wsolver__notes {
+  display: grid;
+  align-content: start;
+  justify-items: start;
+  gap: 10px;
+  padding: 10px 12px;
+  background: color-mix(in srgb, var(--chrome) 35%, var(--paper));
+  font-size: 15px;
+}
+
+.wsolver__notes p {
+  margin: 0 !important;
+}
+
+.wsolver__notes .bevel {
+  padding: 3px 10px !important;
+  font-size: 14px;
+}
+
+.wsolver__count strong {
+  font-family: var(--f-display);
+  font-size: 16px;
+  font-weight: 400;
+}
+
+.wsolver__picks {
+  display: grid;
+  gap: 6px;
+  width: 100%;
+}
+
+.wsolver__picks h3 {
+  margin: 0;
+  font-family: var(--f-display);
+  font-size: 11px;
+  font-weight: 400;
+  color: var(--title);
+}
+
+.wsolver__picks ol {
+  display: grid;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid var(--chrome);
+}
+
+.wsolver__picks li button {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 2px 10px;
+  width: 100%;
+  padding: 3px 6px;
+  border: 0;
+  border-bottom: 1px solid var(--chrome);
+  background: none;
+  text-align: left;
+}
+
+.wsolver__picks li button:not(:disabled):hover,
+.wsolver__picks li button:focus-visible {
+  background: color-mix(in srgb, var(--accent) 18%, var(--paper));
+}
+
+.wsolver__picks li button:focus-visible {
+  outline-offset: -3px;
+}
+
+.wsolver__pickword {
+  min-width: 5ch;
+  font-family: var(--f-display);
+  font-size: 15px;
+  text-transform: uppercase;
+}
+
+.wsolver__pickbits {
+  font-variant-numeric: tabular-nums;
+}
+
+.wsolver__tag {
+  padding: 0 5px;
+  background: var(--mark-green);
+  color: var(--title-ink);
+  font-family: var(--f-display);
+  font-size: 10px;
+}
+
+.wsolver__could {
+  font-size: 14px;
+}
+
+/* ---------- status + keyboard ---------- */
+
+.wsolver__status {
+  min-height: 1.5em;
+  margin: 0 !important;
+  max-width: none !important;
+  text-align: center;
+}
+
+.wsolver__status.is-over {
+  font-family: var(--f-display);
+  font-size: 14px;
+  color: #b4174f;
+}
+
+.wsolver__status.is-won {
+  color: var(--title);
+}
+
+.wsolver__keys {
+  display: grid;
+  gap: 5px;
+  justify-self: center;
+  width: min(100%, 480px);
+}
+
+.wsolver__keyrow {
+  display: flex;
+  justify-content: center;
+  gap: 4px;
+}
+
+.wsolver__key {
+  flex: 1 1 0;
+  min-width: 0;
+  max-width: 42px;
+  height: 40px;
+  padding: 0 !important;
+  font-family: var(--f-display);
+  font-size: 14px;
+  text-transform: uppercase;
+}
+
+.wsolver__key--wide {
+  flex-grow: 1.6;
+  max-width: 64px;
+  font-size: 11px;
+  text-transform: none;
+}
+
+.wsolver__key[data-mark="0"] {
+  background: var(--mark-gray);
+  color: var(--hi);
+}
+
+.wsolver__key[data-mark="1"] {
+  background: var(--mark-yellow);
+}
+
+.wsolver__key[data-mark="2"] {
+  background: var(--mark-green);
+  color: var(--title-ink);
+}
+
+/* narrow windows and phones: notes go under the board */
+@container (max-width: 560px) {
+  /* the keyboard stays right under the board; the notes go last */
+  .wsolver__grid {
+    --tile: clamp(34px, calc((100cqi - 90px) / 5), 46px);
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: "bar" "board" "status" "keys" "notes";
+  }
+
+  .wsolver__board {
+    justify-self: center;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wsolver__row.is-done .wsolver__tile {
+    transition: none;
+  }
+}

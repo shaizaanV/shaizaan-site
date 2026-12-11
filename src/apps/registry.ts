@@ -7,6 +7,7 @@ import { Jukebox } from "./Jukebox";
 import { Mail } from "./Mail";
 import { NotFound } from "./NotFound";
 import { OldSite } from "./OldSite";
+import { PeckRace } from "./peckRace/PeckRace";
 import { Projects } from "./Projects";
 import { Readme } from "./Readme";
 import { Terminal } from "./Terminal";
@@ -55,6 +56,7 @@ export type AppId =
   | "games"
   | "settings"
   | "wordle"
+  | "peck"
   | "trash"
   | "terminal"
   | "oldsite"
@@ -152,6 +154,16 @@ export const apps: AppDef[] = [
     desktop: false,
     size: { w: 660, h: 700 },
     component: WordleSolver,
+  },
+  {
+    id: "peck",
+    section: "games",
+    label: "Peck Race",
+    title: "Peck Race",
+    icon: "chicken",
+    desktop: true,
+    size: { w: 640, h: 620 },
+    component: PeckRace,
   },
   {
     id: "settings",

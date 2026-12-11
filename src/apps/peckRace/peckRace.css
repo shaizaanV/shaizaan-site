@@ -1,0 +1,221 @@
+.peck {
+  display: grid;
+  gap: 12px;
+}
+
+.peck__bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 16px;
+}
+
+.peck__lang {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--f-display);
+  font-size: 11px;
+  color: var(--muted);
+}
+
+.peck__lang select {
+  padding: 3px 6px;
+  border: 0;
+  background: var(--paper);
+  box-shadow:
+    inset 2px 2px 0 var(--lo),
+    inset -2px -2px 0 var(--hi);
+  color: var(--ink);
+  font: inherit;
+  font-family: var(--f-body);
+  font-size: 15px;
+}
+
+.peck__levels {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.peck__levels .bevel,
+.peck__actions .bevel {
+  padding: 3px 10px !important;
+  font-size: 14px;
+}
+
+.peck__levels .bevel[aria-pressed="true"] {
+  background: var(--paper);
+}
+
+/* ---------- race tracks ---------- */
+
+.peck__tracks {
+  display: grid;
+  gap: 4px;
+  padding: 8px 10px;
+  background: var(--lcd-bg);
+  color: var(--lcd-ink);
+}
+
+.peck__track {
+  display: grid;
+  grid-template-columns: 64px 1fr;
+  align-items: center;
+  gap: 8px;
+}
+
+.peck__who {
+  font-family: var(--f-display);
+  font-size: 11px;
+}
+
+.peck__lane {
+  position: relative;
+  height: 26px;
+  margin-right: 24px; /* room for the runner at 100% */
+  border-bottom: 2px dashed currentColor;
+}
+
+.peck__runner {
+  position: absolute;
+  bottom: 0;
+  transition: left 0.1s linear;
+}
+
+.peck__runner svg {
+  display: block;
+}
+
+/* ---------- the code ---------- */
+
+.peck__code {
+  position: relative;
+  padding: 10px 12px;
+  background: var(--paper);
+  box-shadow:
+    inset 2px 2px 0 var(--lo),
+    inset -2px -2px 0 var(--hi);
+  cursor: text;
+}
+
+.peck__code.is-focused {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+}
+
+.peck__title {
+  margin: 0 0 6px !important;
+  font-family: var(--f-display);
+  font-size: 11px;
+  color: var(--title);
+}
+
+.peck__code pre {
+  margin: 0;
+  color: var(--muted);
+  font-family: ui-monospace, "Cascadia Code", Menlo, Consolas, monospace;
+  font-size: 15px;
+  line-height: 1.55;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.peck__code .is-done {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.peck__cursor {
+  background: var(--accent);
+  color: var(--sel-ink);
+}
+
+.peck__cursor.is-wrong {
+  background: var(--danger);
+  color: var(--paper);
+}
+
+/* where the chicken is: an underline in the code */
+.peck__chicken {
+  box-shadow: inset 0 -3px 0 var(--orange);
+}
+
+/* the real input sits over the code, invisible, so tapping the code brings up a phone keyboard */
+.peck__input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: transparent;
+  caret-color: transparent;
+  resize: none;
+  opacity: 0;
+  cursor: text;
+}
+
+/* ---------- status + results ---------- */
+
+.peck__status {
+  min-height: 1.5em;
+  margin: 0 !important;
+  max-width: none !important;
+  font-family: var(--f-display);
+  font-size: 14px;
+  text-align: center;
+}
+
+.peck__status.is-won {
+  color: var(--title);
+}
+
+.peck__status.is-lost {
+  color: var(--danger);
+}
+
+.peck__results {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+  margin: 0;
+}
+
+.peck__results div {
+  padding: 6px;
+  background: var(--chrome);
+  text-align: center;
+}
+
+.peck__results dt {
+  font-family: var(--f-display);
+  font-size: 10px;
+  color: var(--muted);
+}
+
+.peck__results dd {
+  margin: 0;
+  font-size: 18px;
+  font-variant-numeric: tabular-nums;
+}
+
+.peck__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 10px;
+}
+
+.peck__best {
+  margin-left: auto;
+  font-size: 14px;
+}
+
+@media (max-width: 480px) {
+  .peck__results {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}

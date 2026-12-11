@@ -1,14 +1,14 @@
 /* fills the window body edge to edge */
 .win__body:has(.term) {
   padding: 0;
-  background: #142412;
+  background: var(--lcd-bg);
 }
 
 .term {
   min-height: 100%;
   padding: 12px 14px;
-  background: #142412;
-  color: #c8f0b4;
+  background: var(--lcd-bg);
+  color: var(--lcd-ink);
   font-family: var(--f-body);
   font-size: 15px;
   cursor: text;
@@ -22,7 +22,7 @@
 }
 
 .term__line--in {
-  color: #ffffff;
+  color: var(--lcd-hi);
 }
 
 .term__input-row {
@@ -32,7 +32,7 @@
 }
 
 .term__prompt {
-  color: var(--accent);
+  color: var(--lcd-accent);
 }
 
 .term__input {
@@ -41,9 +41,9 @@
   padding: 0;
   border: 0;
   background: transparent;
-  color: #ffffff;
+  color: var(--lcd-hi);
   font: inherit;
-  caret-color: var(--accent);
+  caret-color: var(--lcd-accent);
 }
 
 .term__input:focus-visible {

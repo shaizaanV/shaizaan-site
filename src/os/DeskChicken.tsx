@@ -1,6 +1,6 @@
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { useEgg } from "./eggs/events";
-import { useMediaQuery } from "./hooks";
+import { useReducedMotion } from "./settings";
 import { PixelIcon } from "./PixelIcon";
 import { useSound } from "./sound";
 import "./deskChicken.css";
@@ -18,7 +18,7 @@ type Mode = "idle" | "walk" | "peck";
  */
 export function DeskChicken({ deskWidth }: { deskWidth: number }) {
   const { sfx } = useSound();
-  const reduced = useMediaQuery("(prefers-reduced-motion: reduce)");
+  const reduced = useReducedMotion();
   const [x, setX] = useState(120);
   const [duration, setDuration] = useState(0);
   const [facing, setFacing] = useState<1 | -1>(1);

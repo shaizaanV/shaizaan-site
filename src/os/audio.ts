@@ -6,13 +6,20 @@ import type { Song } from "./songs";
 let ctx: AudioContext | null = null;
 let master: GainNode | null = null;
 let noiseBuffer: AudioBuffer | null = null;
+let volume = 0.5;
+
+/** Master volume, 0-1 (Settings > Sound). Takes effect now if audio is running, else at unlock. */
+export function setVolume(v: number): void {
+  volume = Math.min(1, Math.max(0, v));
+  if (master) master.gain.value = volume;
+}
 
 /** Create/resume the audio context. Call from a click or key press. */
 export function unlock(): void {
   if (!ctx) {
     ctx = new AudioContext();
     master = ctx.createGain();
-    master.gain.value = 0.5;
+    master.gain.value = volume;
     master.connect(ctx.destination);
     noiseBuffer = ctx.createBuffer(1, ctx.sampleRate * 0.5, ctx.sampleRate);
     const data = noiseBuffer.getChannelData(0);

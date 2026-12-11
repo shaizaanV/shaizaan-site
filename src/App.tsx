@@ -6,6 +6,7 @@ import { DeskChicken } from "./os/DeskChicken";
 import { Desktop } from "./os/Desktop";
 import { Eggs } from "./os/eggs/Eggs";
 import { useElementSize, useMediaQuery } from "./os/hooks";
+import { REDUCED_MOTION, SettingsProvider, loadSettings, useReducedMotion, useSettings } from "./os/settings";
 import { SocialsIsland } from "./os/SocialsIsland";
 import { SoundProvider, useSound } from "./os/sound";
 import { Taskbar } from "./os/Taskbar";
@@ -14,11 +15,11 @@ import { Window } from "./os/Window";
 import { WindowProvider, useWindows } from "./os/windowStore";
 
 const BOOTED_KEY = "shaizintosh.booted";
-const REDUCED_MOTION = "(prefers-reduced-motion: reduce)";
 
-/** Boot once per browser session. Share links and reduced motion go straight to the desktop. */
+/** Boot once per browser session. Share links, reduced motion and animations-off go straight to the desktop. */
 function shouldBoot(): boolean {
-  if (window.matchMedia(REDUCED_MOTION).matches || window.location.hash.length > 1) return false;
+  if (window.matchMedia(REDUCED_MOTION).matches || !loadSettings().motion || window.location.hash.length > 1)
+    return false;
   try {
     return sessionStorage.getItem(BOOTED_KEY) !== "1";
   } catch {
@@ -33,7 +34,8 @@ function Shell() {
   const deskRef = useRef<HTMLElement>(null);
   const desk = useElementSize(deskRef);
   const isMobile = useMediaQuery("(max-width: 640px)");
-  const reducedMotion = useMediaQuery(REDUCED_MOTION);
+  const reducedMotion = useReducedMotion();
+  const { settings } = useSettings();
   const [selected, setSelected] = useState<AppId | null>(null);
   const [booting, setBooting] = useState(shouldBoot);
   useHashRoute();
@@ -75,7 +77,7 @@ function Shell() {
         >
           <h1 className="sr-only">Shaizaan Valiyani: portfolio</h1>
           <Desktop selected={selected} onSelect={setSelected} />
-          <DeskChicken deskWidth={desk.w} />
+          {settings.chicken && <DeskChicken deskWidth={desk.w} />}
           <SocialsIsland />
           {wm.windows.map((win) => (
             <Window key={win.id} win={win} isFront={wm.focused?.id === win.id} isMobile={isMobile} desk={desk} />
@@ -91,10 +93,12 @@ function Shell() {
 
 export function App() {
   return (
-    <SoundProvider>
-      <WindowProvider>
-        <Shell />
-      </WindowProvider>
-    </SoundProvider>
+    <SettingsProvider>
+      <SoundProvider>
+        <WindowProvider>
+          <Shell />
+        </WindowProvider>
+      </SoundProvider>
+    </SettingsProvider>
   );
 }

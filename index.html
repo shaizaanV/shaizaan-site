@@ -9,6 +9,16 @@
       content="Shaizaan Valiyani: student, developer and aspiring engineer. Projects, YouTube and more, on a retro desktop OS."
     />
     <meta name="theme-color" content="#3f6b3a" />
+    <script>
+      // Apply saved Settings before first paint so a theme never flashes (see src/os/settings.tsx).
+      try {
+        var saved = JSON.parse(localStorage.getItem("shaizaan.settings") || "{}");
+        var root = document.documentElement;
+        if (typeof saved.theme === "string") root.dataset.theme = saved.theme;
+        if (saved.motion === false) root.dataset.motion = "off";
+        if (saved.readableText === true) root.dataset.text = "readable";
+      } catch (e) {}
+    </script>
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://shaizaan.com/" />
     <meta property="og:title" content="Shaizaan Valiyani" />

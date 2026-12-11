@@ -56,8 +56,8 @@
 .sweeper__lcd {
   min-width: 52px;
   padding: 2px 6px;
-  background: #1f3a1c;
-  color: #c8f0b4;
+  background: var(--lcd-bg);
+  color: var(--lcd-ink);
   font-family: var(--f-display);
   font-size: 20px;
   line-height: 1.1;
@@ -133,19 +133,19 @@
   color: var(--title);
 }
 .sweeper__cell[data-near="2"] {
-  color: #2b55c5;
+  color: var(--n2);
 }
 .sweeper__cell[data-near="3"] {
-  color: #b4174f;
+  color: var(--n3);
 }
 .sweeper__cell[data-near="4"] {
-  color: #5b2a86;
+  color: var(--n4);
 }
 .sweeper__cell[data-near="5"] {
-  color: #8a4b08;
+  color: var(--n5);
 }
 .sweeper__cell[data-near="6"] {
-  color: #0f6e6e;
+  color: var(--n6);
 }
 .sweeper__cell[data-near="7"] {
   color: var(--ink);
@@ -167,7 +167,7 @@
 }
 
 .sweeper__msg.is-lost {
-  color: #b4174f;
+  color: var(--danger);
   font-family: var(--f-display);
   font-size: 14px;
 }

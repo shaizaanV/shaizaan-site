@@ -12,5 +12,7 @@ export default defineConfig({
   test: {
     environment: "node",
     include: ["src/**/*.test.ts"],
+    // themes.test.ts reads tokens.css?raw; Vitest stubs CSS out unless told otherwise.
+    css: { include: [/tokens\.css/] },
   },
 });

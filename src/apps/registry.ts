@@ -11,6 +11,7 @@ import { Projects } from "./Projects";
 import { Readme } from "./Readme";
 import { Terminal } from "./Terminal";
 import { Trash } from "./Trash";
+import { SettingsApp } from "./settings/Settings";
 import { Tv } from "./Tv";
 import { WordleSolver } from "./wordle/WordleSolver";
 
@@ -48,6 +49,7 @@ export type AppId =
   | "interests"
   | "jukebox"
   | "games"
+  | "settings"
   | "wordle"
   | "trash"
   | "terminal"
@@ -121,6 +123,15 @@ export const apps: AppDef[] = [
     desktop: false,
     size: { w: 660, h: 700 },
     component: WordleSolver,
+  },
+  {
+    id: "settings",
+    label: "Settings",
+    title: "Settings",
+    icon: "gear",
+    desktop: true,
+    size: { w: 560, h: 620 },
+    component: SettingsApp,
   },
   {
     id: "trash",

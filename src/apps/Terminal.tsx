@@ -2,6 +2,7 @@ import { useEffect, useRef, useState, type KeyboardEvent } from "react";
 import { projects } from "../content/projects";
 import { videos } from "../content/videos";
 import { OS_NAME } from "../os/brand";
+import { THEMES } from "../os/settings";
 import { emitEgg } from "../os/eggs/events";
 import { apps, type AppProps } from "./registry";
 import "./terminal.css";
@@ -87,7 +88,7 @@ function run(input: string, ctx: { open: AppProps["open"]; clear: () => void }):
       return [
         "guest@shaizaan.com",
         "------------------",
-        `OS: ${OS_NAME} 1.0 (Matcha)`,
+        `OS: ${OS_NAME} 2.0 (${THEMES.find((t) => t.id === document.documentElement.dataset.theme)?.label ?? "Matcha"})`,
         "Host: GitHub Pages",
         "Kernel: React 19",
         "Shell: shaizsh",

@@ -1,6 +1,6 @@
 import { useEffect, useRef } from "react";
 import { OS_NAME } from "../os/brand";
-import { useMediaQuery } from "../os/hooks";
+import { useReducedMotion } from "../os/settings";
 import type { AppProps } from "./registry";
 import "./oldSite.css";
 
@@ -68,7 +68,7 @@ function drawSkyline(canvas: HTMLCanvasElement, t: number, stars: Star[]): void 
 
 export function OldSite(_props: AppProps) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
-  const reduced = useMediaQuery("(prefers-reduced-motion: reduce)");
+  const reduced = useReducedMotion();
 
   useEffect(() => {
     const canvas = canvasRef.current;

@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { setCursor } from "../cursor";
-import { useMediaQuery } from "../hooks";
+import { useReducedMotion } from "../settings";
 import { PixelIcon } from "../PixelIcon";
 import { useSound } from "../sound";
 import { useWindows } from "../windowStore";
@@ -30,7 +30,7 @@ const isTyping = (target: EventTarget | null) =>
 export function Eggs({ active }: { active: boolean }) {
   const { open } = useWindows();
   const { sfx } = useSound();
-  const reduced = useMediaQuery("(prefers-reduced-motion: reduce)");
+  const reduced = useReducedMotion();
   const [toast, setToast] = useState<string | null>(null);
   const [matcha, setMatcha] = useState(false);
   const [error, setError] = useState(false);

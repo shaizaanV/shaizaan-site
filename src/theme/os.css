@@ -42,7 +42,7 @@ a {
 }
 
 :focus-visible {
-  outline: 3px solid var(--accent);
+  outline: 3px solid var(--focus);
   outline-offset: 2px;
 }
 
@@ -159,6 +159,8 @@ button.bevel[aria-pressed="true"] {
 
 .icon span {
   padding: 1px 4px;
+  background: var(--label-bg);
+  color: var(--label-ink);
   font-size: 14px;
   line-height: 1.2;
   text-align: center;
@@ -170,8 +172,9 @@ button.bevel[aria-pressed="true"] {
 }
 
 .icon:focus-visible {
-  outline: 2px dotted var(--ink);
-  outline-offset: 0;
+  outline: 3px solid var(--focus);
+  outline-offset: 1px;
+  background: var(--label-bg);
 }
 
 /* a window is being dragged over this icon (the Trash easter egg) */
@@ -198,7 +201,7 @@ button.bevel[aria-pressed="true"] {
     inset -2px -2px 0 var(--lo),
     inset 2px 2px 0 var(--hi),
     0 0 0 1px var(--ink),
-    4px 4px 0 rgb(29 36 25 / 0.2);
+    4px 4px 0 var(--shadow);
 }
 
 .island__bar {
@@ -237,7 +240,7 @@ button.bevel[aria-pressed="true"] {
     inset -2px -2px 0 var(--lo),
     inset 2px 2px 0 var(--hi),
     0 0 0 1px var(--ink),
-    4px 4px 0 rgb(29 36 25 / 0.2);
+    4px 4px 0 var(--shadow);
   animation: win-in 0.12s ease-out;
 }
 
@@ -246,7 +249,7 @@ button.bevel[aria-pressed="true"] {
 }
 
 .win.is-moving {
-  outline: 3px solid var(--accent);
+  outline: 3px solid var(--focus);
   outline-offset: 0;
 }
 
@@ -261,8 +264,8 @@ button.bevel[aria-pressed="true"] {
   gap: 4px;
   min-height: 28px;
   padding: 2px;
-  background: var(--lo);
-  color: var(--title-ink);
+  background: var(--title-off);
+  color: var(--title-off-ink);
   font-family: var(--f-display);
   font-size: 13px;
   user-select: none;
@@ -272,6 +275,12 @@ button.bevel[aria-pressed="true"] {
 
 .win.is-front .win__bar {
   background: var(--title);
+  color: var(--title-ink);
+}
+
+.win.is-front .win__bar :focus-visible,
+.island__bar :focus-visible {
+  outline-color: var(--focus-on-title);
 }
 
 .win.is-max .win__bar {
@@ -367,7 +376,7 @@ button.bevel[aria-pressed="true"] {
     inset -2px -2px 0 var(--lo),
     inset 2px 2px 0 var(--hi),
     0 0 0 1px var(--ink),
-    3px 3px 0 rgb(29 36 25 / 0.25);
+    3px 3px 0 var(--shadow);
   font-family: var(--f-body);
   font-size: 15px;
   color: var(--ink);
@@ -626,6 +635,22 @@ button.snd[aria-pressed="true"] {
   .icon:hover svg {
     transform: none;
   }
+}
+
+/* Settings > Animations off: the same as reduced motion. */
+[data-motion="off"] *,
+[data-motion="off"] *::before,
+[data-motion="off"] *::after {
+  animation-duration: 0s !important;
+  transition-duration: 0s !important;
+}
+
+[data-motion="off"] .icon:hover svg {
+  transform: none;
+}
+
+[data-text="readable"] body {
+  -webkit-font-smoothing: auto;
 }
 
 /* ---------- crash screens (ErrorBoundary) ---------- */

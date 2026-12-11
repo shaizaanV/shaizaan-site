@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { OS_NAME } from "../brand";
-import { useMediaQuery } from "../hooks";
+import { useReducedMotion } from "../settings";
 import { ICONS, type IconName } from "../icons";
 
 const IDLE_MS = 60_000;
@@ -46,7 +46,7 @@ interface Flyer {
 export function Screensaver({ enabled }: { enabled: boolean }) {
   const [on, setOn] = useState(false);
   const canvasRef = useRef<HTMLCanvasElement>(null);
-  const reduced = useMediaQuery("(prefers-reduced-motion: reduce)");
+  const reduced = useReducedMotion();
 
   // Idle detection.
   useEffect(() => {

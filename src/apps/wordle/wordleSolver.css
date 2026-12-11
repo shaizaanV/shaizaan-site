@@ -1,8 +1,5 @@
 /* The root is the size container; the layout lives one level down so @container can restyle it. */
 .wsolver {
-  --mark-gray: var(--lo);
-  --mark-yellow: #e39b2d;
-  --mark-green: var(--title);
   container-type: inline-size;
 }
 
@@ -115,17 +112,47 @@
 
 .wsolver__tile[data-mark="0"] {
   background: var(--mark-gray);
-  color: var(--hi);
+  color: var(--mark-gray-ink);
 }
 
 .wsolver__tile[data-mark="1"] {
   background: var(--mark-yellow);
-  color: var(--ink);
+  color: var(--mark-yellow-ink);
 }
 
 .wsolver__tile[data-mark="2"] {
   background: var(--mark-green);
-  color: var(--title-ink);
+  color: var(--mark-green-ink);
+}
+
+/* Shape cues, so color isn't the only signal: green = filled corner, yellow = hollow corner. */
+.wsolver__tile[data-mark="1"],
+.wsolver__tile[data-mark="2"],
+.wsolver__key[data-mark="1"],
+.wsolver__key[data-mark="2"] {
+  position: relative;
+}
+
+.wsolver__tile[data-mark="1"]::after,
+.wsolver__tile[data-mark="2"]::after,
+.wsolver__key[data-mark="1"]::after,
+.wsolver__key[data-mark="2"]::after {
+  content: "";
+  position: absolute;
+  right: 3px;
+  bottom: 3px;
+  width: 7px;
+  height: 7px;
+}
+
+.wsolver__tile[data-mark="2"]::after,
+.wsolver__key[data-mark="2"]::after {
+  background: currentColor;
+}
+
+.wsolver__tile[data-mark="1"]::after,
+.wsolver__key[data-mark="1"]::after {
+  border: 2px solid currentColor;
 }
 
 /* colours land left to right when a guess is submitted */
@@ -235,7 +262,7 @@ button.wsolver__tile:focus-visible {
 .wsolver__tag {
   padding: 0 5px;
   background: var(--mark-green);
-  color: var(--title-ink);
+  color: var(--mark-green-ink);
   font-family: var(--f-display);
   font-size: 10px;
 }
@@ -256,7 +283,7 @@ button.wsolver__tile:focus-visible {
 .wsolver__status.is-over {
   font-family: var(--f-display);
   font-size: 14px;
-  color: #b4174f;
+  color: var(--danger);
 }
 
 .wsolver__status.is-won {
@@ -296,16 +323,17 @@ button.wsolver__tile:focus-visible {
 
 .wsolver__key[data-mark="0"] {
   background: var(--mark-gray);
-  color: var(--hi);
+  color: var(--mark-gray-ink);
 }
 
 .wsolver__key[data-mark="1"] {
   background: var(--mark-yellow);
+  color: var(--mark-yellow-ink);
 }
 
 .wsolver__key[data-mark="2"] {
   background: var(--mark-green);
-  color: var(--title-ink);
+  color: var(--mark-green-ink);
 }
 
 /* ---------- finish mode: R/Y/G entry ---------- */

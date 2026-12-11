@@ -124,7 +124,7 @@
   position: fixed;
   inset: 0;
   z-index: 130;
-  background: #142412;
+  background: var(--lcd-bg);
 }
 
 .screensaver__canvas {
@@ -139,7 +139,7 @@
   left: 0;
   right: 0;
   margin: 0;
-  color: #c8f0b4;
+  color: var(--lcd-ink);
   font-size: 14px;
   text-align: center;
   opacity: 0.8;

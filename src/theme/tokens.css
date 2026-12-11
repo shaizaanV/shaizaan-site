@@ -1,7 +1,9 @@
-/* shaizaan.com: "Matcha" theme.
-   One committed look (no dark mode): the OS is its own world. Contrast pairs checked to WCAG AA. */
+/* shaizaan.com themes. Matcha is the default; the others apply via <html data-theme="...">.
+   Every theme defines the same tokens, and themes.test.ts checks their contrast against WCAG AA:
+   text pairs 4.5:1, focus rings and the active/inactive title bars 3:1. */
 
-:root {
+:root,
+[data-theme="matcha"] {
   --desk: #a8c69a;
   --desk-dot: #93b384;
   --chrome: #dcdcd2;
@@ -12,13 +14,243 @@
   --paper: #ffffff;
   --title: #3f6b3a;
   --title-ink: #f4f8ee;
-  --accent: #e86a92; /* strawberry, on matcha */
+  /* inactive title bars: clearly lighter/darker than --title, not just another hue */
+  --title-off: #c4c9b8;
+  --title-off-ink: #2f382a;
+  --accent: #e86a92;
   --sel-ink: #1d2419;
+  /* focus ring on paper, chrome and label plates */
+  --focus: #1d2419;
+  /* focus ring drawn on the active title bar */
+  --focus-on-title: #f4f8ee;
+  --shadow: rgb(29 36 25 / 0.22);
+  /* plate behind desktop icon labels, readable on any wallpaper */
+  --label-bg: rgb(244 248 238 / 0.85);
+  --label-ink: #1d2419;
+  /* LCD screens: Bug Sweeper counters, Jukebox display, Terminal */
+  --lcd-bg: #1f3a1c;
+  --lcd-ink: #c8f0b4;
+  --lcd-accent: #ff9cbc;
+  --lcd-hi: #ffffff;
+  --danger: #b4174f;
+  /* Wordle feedback tiles and keys */
+  --mark-gray: #6c6e62;
+  --mark-gray-ink: #ffffff;
+  --mark-yellow: #e39b2d;
+  --mark-yellow-ink: #1d2419;
+  --mark-green: #3f6b3a;
+  --mark-green-ink: #f4f8ee;
+  /* Bug Sweeper numbers 2-6 (1 is --title, 7 --ink, 8 --muted) */
+  --n2: #2b55c5;
+  --n3: #b4174f;
+  --n4: #5b2a86;
+  --n5: #8a4b08;
+  --n6: #0f6e6e;
+  /* pixel icons' orange: beaks, samosas */
+  --orange: #e39b2d;
+  color-scheme: light;
+}
 
+[data-theme="midnight"] {
+  --desk: #1b2140;
+  --desk-dot: #262e57;
+  --chrome: #2b3156;
+  --hi: #4d5690;
+  --lo: #0f1226;
+  --ink: #eef0ff;
+  --muted: #b3b9e0;
+  --paper: #151a33;
+  --title: #8e9bff;
+  --title-ink: #0b0e22;
+  /* inactive title bars: clearly lighter/darker than --title, not just another hue */
+  --title-off: #3a4170;
+  --title-off-ink: #d6daf5;
+  --accent: #ff7ab6;
+  --sel-ink: #160b14;
+  /* focus ring on paper, chrome and label plates */
+  --focus: #ffd166;
+  /* focus ring drawn on the active title bar */
+  --focus-on-title: #0b0e22;
+  --shadow: rgb(0 0 0 / 0.45);
+  /* plate behind desktop icon labels, readable on any wallpaper */
+  --label-bg: rgb(11 14 34 / 0.78);
+  --label-ink: #eef0ff;
+  /* LCD screens: Bug Sweeper counters, Jukebox display, Terminal */
+  --lcd-bg: #0a0e24;
+  --lcd-ink: #7cf3ff;
+  --lcd-accent: #ff9cc9;
+  --lcd-hi: #ffffff;
+  --danger: #ff7a95;
+  /* Wordle feedback tiles and keys */
+  --mark-gray: #4a5180;
+  --mark-gray-ink: #ffffff;
+  --mark-yellow: #f2c14e;
+  --mark-yellow-ink: #151a33;
+  --mark-green: #47d18c;
+  --mark-green-ink: #0b0e22;
+  /* Bug Sweeper numbers 2-6 (1 is --title, 7 --ink, 8 --muted) */
+  --n2: #8fb8ff;
+  --n3: #ff8fb0;
+  --n4: #d1a7ff;
+  --n5: #ffc27a;
+  --n6: #6fe3d4;
+  /* pixel icons' orange: beaks, samosas */
+  --orange: #f2a541;
+  color-scheme: dark;
+}
+
+[data-theme="sakura"] {
+  --desk: #f4d3de;
+  --desk-dot: #ecbfcf;
+  --chrome: #f2e4e9;
+  --hi: #ffffff;
+  --lo: #a3808c;
+  --ink: #3b1f2b;
+  --muted: #6b4757;
+  --paper: #fffafc;
+  --title: #a8325f;
+  --title-ink: #fff4f8;
+  /* inactive title bars: clearly lighter/darker than --title, not just another hue */
+  --title-off: #e7cdd7;
+  --title-off-ink: #4a2a38;
+  --accent: #5cbfa7;
+  --sel-ink: #10241f;
+  /* focus ring on paper, chrome and label plates */
+  --focus: #3b1f2b;
+  /* focus ring drawn on the active title bar */
+  --focus-on-title: #fff4f8;
+  --shadow: rgb(59 31 43 / 0.2);
+  /* plate behind desktop icon labels, readable on any wallpaper */
+  --label-bg: rgb(255 250 252 / 0.85);
+  --label-ink: #3b1f2b;
+  /* LCD screens: Bug Sweeper counters, Jukebox display, Terminal */
+  --lcd-bg: #3b1f2b;
+  --lcd-ink: #ffd3e2;
+  --lcd-accent: #ff9cbc;
+  --lcd-hi: #ffffff;
+  --danger: #a1123e;
+  /* Wordle feedback tiles and keys */
+  --mark-gray: #7d6872;
+  --mark-gray-ink: #ffffff;
+  --mark-yellow: #e9a93b;
+  --mark-yellow-ink: #3b1f2b;
+  --mark-green: #2f7d55;
+  --mark-green-ink: #ffffff;
+  /* Bug Sweeper numbers 2-6 (1 is --title, 7 --ink, 8 --muted) */
+  --n2: #2b55c5;
+  --n3: #a1123e;
+  --n4: #5b2a86;
+  --n5: #8a4b08;
+  --n6: #0f6e6e;
+  /* pixel icons' orange: beaks, samosas */
+  --orange: #e39b2d;
+  color-scheme: light;
+}
+
+[data-theme="terminal"] {
+  --desk: #040a05;
+  --desk-dot: #0b1a0d;
+  --chrome: #0d1a0f;
+  --hi: #2e5c33;
+  --lo: #000000;
+  --ink: #5cff85;
+  --muted: #38c25c;
+  --paper: #030703;
+  --title: #5cff85;
+  --title-ink: #021004;
+  /* inactive title bars: clearly lighter/darker than --title, not just another hue */
+  --title-off: #123318;
+  --title-off-ink: #8dffab;
+  --accent: #ffb000;
+  --sel-ink: #030703;
+  /* focus ring on paper, chrome and label plates */
+  --focus: #ffb000;
+  /* focus ring drawn on the active title bar */
+  --focus-on-title: #021004;
+  --shadow: rgb(0 0 0 / 0.6);
+  /* plate behind desktop icon labels, readable on any wallpaper */
+  --label-bg: rgb(3 7 3 / 0.8);
+  --label-ink: #5cff85;
+  /* LCD screens: Bug Sweeper counters, Jukebox display, Terminal */
+  --lcd-bg: #000000;
+  --lcd-ink: #5cff85;
+  --lcd-accent: #ffb000;
+  --lcd-hi: #c4ffd3;
+  --danger: #ff6b6b;
+  /* Wordle feedback tiles and keys */
+  --mark-gray: #1c3a21;
+  --mark-gray-ink: #bfffd0;
+  --mark-yellow: #ffb000;
+  --mark-yellow-ink: #030703;
+  --mark-green: #5cff85;
+  --mark-green-ink: #021004;
+  /* Bug Sweeper numbers 2-6 (1 is --title, 7 --ink, 8 --muted) */
+  --n2: #7fd4ff;
+  --n3: #ff8a8a;
+  --n4: #d7a6ff;
+  --n5: #ffc861;
+  --n6: #6ff2e0;
+  /* pixel icons' orange: beaks, samosas */
+  --orange: #ffb000;
+  color-scheme: dark;
+}
+
+[data-theme="classic"] {
+  --desk: #2f7f80;
+  --desk-dot: #2a7273;
+  --chrome: #c3c3c3;
+  --hi: #ffffff;
+  --lo: #7a7a7a;
+  --ink: #000000;
+  --muted: #3d3d3d;
+  --paper: #ffffff;
+  --title: #0a1f8f;
+  --title-ink: #ffffff;
+  /* inactive title bars: clearly lighter/darker than --title, not just another hue */
+  --title-off: #9a9a9a;
+  --title-off-ink: #111111;
+  --accent: #0a1f8f;
+  --sel-ink: #ffffff;
+  /* focus ring on paper, chrome and label plates */
+  --focus: #000000;
+  /* focus ring drawn on the active title bar */
+  --focus-on-title: #ffffff;
+  --shadow: rgb(0 0 0 / 0.3);
+  /* plate behind desktop icon labels, readable on any wallpaper */
+  --label-bg: rgb(255 255 255 / 0.88);
+  --label-ink: #000000;
+  /* LCD screens: Bug Sweeper counters, Jukebox display, Terminal */
+  --lcd-bg: #000000;
+  --lcd-ink: #3dff3d;
+  --lcd-accent: #ffff55;
+  --lcd-hi: #ffffff;
+  --danger: #b00000;
+  /* Wordle feedback tiles and keys */
+  --mark-gray: #6e6e6e;
+  --mark-gray-ink: #ffffff;
+  --mark-yellow: #e3b324;
+  --mark-yellow-ink: #000000;
+  --mark-green: #1f7a35;
+  --mark-green-ink: #ffffff;
+  /* Bug Sweeper numbers 2-6 (1 is --title, 7 --ink, 8 --muted) */
+  --n2: #0a1f8f;
+  --n3: #b00000;
+  --n4: #5b2a86;
+  --n5: #7a4a00;
+  --n6: #00706f;
+  /* pixel icons' orange: beaks, samosas */
+  --orange: #e39b2d;
+  color-scheme: light;
+}
+
+:root {
   --f-display: "Silkscreen", ui-monospace, monospace;
   --f-body: "Pixelify Sans", ui-sans-serif, system-ui, sans-serif;
 
   --taskbar-h: 44px;
+}
 
-  color-scheme: light;
+/* Settings > Text > Readable: paragraphs in the system font. Titles and the OS stay pixel. */
+[data-text="readable"] {
+  --f-body: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
 }

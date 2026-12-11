@@ -1,28 +1,13 @@
 import { useEffect, useRef, useState } from "react";
-import { appsById, type AppId } from "../apps/registry";
+import { apps, type AppId } from "../apps/registry";
+import { parseHash } from "./route";
 import { useWindows } from "./windowStore";
 
-interface Route {
-  id: AppId;
-  params: string;
-}
+const APP_IDS: ReadonlySet<string> = new Set(apps.map((a) => a.id));
 
-/**
- * "#projects/plant-o-matic" -> { id: "projects", params: "plant-o-matic" }.
- * Unknown apps open the Sad Floppy (notfound) with what was asked for.
- */
-function parseHash(hash: string): Route | null {
-  const encoded = hash.replace(/^#/, "");
-  if (!encoded) return null;
-  let raw: string;
-  try {
-    raw = decodeURIComponent(encoded);
-  } catch {
-    return { id: "notfound", params: encoded }; // malformed, e.g. a stray "%"
-  }
-  const [id = "", ...rest] = raw.split("/");
-  if (!(id in appsById)) return { id: "notfound", params: raw };
-  return { id: id as AppId, params: rest.join("/") };
+function toRoute(hash: string): { id: AppId; params: string } | null {
+  const r = parseHash(hash, APP_IDS);
+  return r && { id: r.id as AppId, params: r.params };
 }
 
 /**
@@ -32,7 +17,7 @@ function parseHash(hash: string): Route | null {
 export function useHashRoute(): void {
   const { open, focused } = useWindows();
   // Read the share link once, before the effect below starts rewriting the hash.
-  const [initial] = useState(() => parseHash(window.location.hash));
+  const [initial] = useState(() => toRoute(window.location.hash));
   // StrictMode runs effects twice in dev; opening twice would put the README back on top.
   const booted = useRef(false);
 
@@ -43,7 +28,7 @@ export function useHashRoute(): void {
       if (initial) open(initial.id, initial.params);
     }
     const onHashChange = () => {
-      const route = parseHash(window.location.hash);
+      const route = toRoute(window.location.hash);
       if (route) open(route.id, route.params);
     };
     window.addEventListener("hashchange", onHashChange);

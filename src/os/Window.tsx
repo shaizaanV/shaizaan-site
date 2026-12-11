@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState, type KeyboardEvent, type PointerEvent } from "react";
 import { appsById } from "../apps/registry";
 import { emitEgg } from "./eggs/events";
+import { ErrorBoundary } from "./ErrorBoundary";
 import type { Size } from "./hooks";
 import { Menu, type MenuItem } from "./Menu";
 import { PixelIcon } from "./PixelIcon";
@@ -165,12 +166,30 @@ export function Window({ win, isFront, isMobile, desk }: WindowProps) {
         {moving ? `Moving ${app.title}. Use the arrow keys, then press Enter.` : ""}
       </span>
       <div className="win__body">
-        <AppComponent
-          params={win.params}
-          open={wm.open}
-          setParams={(params) => wm.setParams(win.id, params)}
-          close={() => wm.close(win.id)}
-        />
+        <ErrorBoundary
+          fallback={(retry) => (
+            <div className="win__crash" role="alert">
+              <PixelIcon name="floppy" size={64} />
+              <h2>{app.title} crashed</h2>
+              <p>Something went wrong inside this app. The rest of the site is fine.</p>
+              <div className="btn-row">
+                <button type="button" className="bevel primary" onClick={retry}>
+                  Try again
+                </button>
+                <button type="button" className="bevel" onClick={() => wm.close(win.id)}>
+                  Close
+                </button>
+              </div>
+            </div>
+          )}
+        >
+          <AppComponent
+            params={win.params}
+            open={wm.open}
+            setParams={(params) => wm.setParams(win.id, params)}
+            close={() => wm.close(win.id)}
+          />
+        </ErrorBoundary>
       </div>
     </section>
   );

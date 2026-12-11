@@ -605,3 +605,37 @@ button.snd[aria-pressed="true"] {
     transform: none;
   }
 }
+
+/* ---------- crash screens (ErrorBoundary) ---------- */
+
+.win__crash {
+  display: grid;
+  justify-items: center;
+  gap: 10px;
+  padding: 24px 8px;
+  text-align: center;
+}
+
+.win__crash h2,
+.win__crash p {
+  margin: 0 !important;
+}
+
+.crashed {
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 12px;
+  min-height: 100vh;
+  padding: 24px;
+  background: var(--desk);
+  color: var(--ink);
+  text-align: center;
+}
+
+.crashed h1 {
+  margin: 0;
+  font-family: var(--f-display);
+  font-size: 24px;
+  font-weight: 400;
+}

@@ -1,6 +1,8 @@
 // Original chiptunes for Shaizintosh. Each song is a 4-bar loop of 16th-note steps (64 steps).
 // Notes are [step, note, length in steps].
 
+import { midi } from "./audio";
+
 export type NoteEvent = [step: number, note: string, len: number];
 
 export interface Song {
@@ -19,11 +21,11 @@ export interface Song {
 
 /** Root + octave + fifth pattern for each bar's bass note. */
 function bassLine(roots: string[], pattern: [step: number, interval: "root" | "oct" | "fifth", len: number][]): NoteEvent[] {
+  const names = ["C", "C#", "D", "D#", "E", "F", "F#", "G", "G#", "A", "A#", "B"];
+  // Any note midi() accepts, sharps or flats, transposed and spelled with sharps.
   const up = (note: string, semis: number) => {
-    const names = ["C", "C#", "D", "D#", "E", "F", "F#", "G", "G#", "A", "A#", "B"];
-    const m = /^([A-G]#?)(\d)$/.exec(note)!;
-    const n = names.indexOf(m[1]!) + Number(m[2]) * 12 + semis;
-    return `${names[n % 12]}${Math.floor(n / 12)}`;
+    const n = midi(note) + semis;
+    return `${names[n % 12]}${Math.floor(n / 12) - 1}`;
   };
   const shift = { root: 0, oct: 12, fifth: 7 };
   return roots.flatMap((root, bar) => pattern.map(([s, iv, len]): NoteEvent => [bar * 16 + s, up(root, shift[iv]), len]));

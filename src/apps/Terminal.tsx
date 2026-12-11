@@ -13,11 +13,12 @@ const PROMPT = "guest@shaizintosh:~$";
 const BANNER = `${OS_NAME} Terminal v1.0. Type "help" to see what you can do.`;
 const bootedAt = Date.now();
 
-const FILES: Record<string, string> = {
-  "one_piece.txt": "The One Piece is real. Chapter count: yes.",
-  "todo.txt": "1. Finish portfolio ✓\n2. Feed the desk chicken\n3. Sleep (pending since forever)",
-  "secrets/nice_try.txt": "There are no secrets here. Except the Konami code. Oops.",
-};
+// A Map, not an object: "cat __proto__" must be a missing file, not Object.prototype.
+const FILES = new Map<string, string>([
+  ["one_piece.txt", "The One Piece is real. Chapter count: yes."],
+  ["todo.txt", "1. Finish portfolio ✓\n2. Feed the desk chicken\n3. Sleep (pending since forever)"],
+  ["secrets/nice_try.txt", "There are no secrets here. Except the Konami code. Oops."],
+]);
 
 const HELP = [
   "help                 this list",
@@ -54,7 +55,7 @@ function run(input: string, ctx: { open: AppProps["open"]; clear: () => void }):
     case "cat": {
       const file = arg.replace(/^~\//, "");
       if (!file) return "cat: which file? Try: cat todo.txt";
-      const text = FILES[file] ?? (file === "nice_try.txt" ? FILES["secrets/nice_try.txt"] : undefined);
+      const text = FILES.get(file) ?? (file === "nice_try.txt" ? FILES.get("secrets/nice_try.txt") : undefined);
       return text ?? `cat: ${arg}: No such file`;
     }
     case "open": {

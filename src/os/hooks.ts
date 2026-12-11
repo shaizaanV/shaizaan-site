@@ -17,7 +17,7 @@ export interface Size {
   h: number;
 }
 
-export function useElementSize(ref: RefObject<HTMLElement>): Size {
+export function useElementSize(ref: RefObject<HTMLElement | null>): Size {
   const [size, setSize] = useState<Size>({ w: window.innerWidth, h: window.innerHeight });
   useLayoutEffect(() => {
     const el = ref.current;

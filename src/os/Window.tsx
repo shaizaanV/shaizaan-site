@@ -40,9 +40,8 @@ export function Window({ win, isFront, isMobile, desk }: WindowProps) {
     }
   }, [isFront, win.minimized]);
 
-  useEffect(() => {
-    if (!isFront || maximized) setMoving(false);
-  }, [isFront, maximized]);
+  // Keyboard move mode ends when the window loses the front or gets maximized.
+  if (moving && (!isFront || maximized)) setMoving(false);
 
   const startDrag = (e: PointerEvent<HTMLDivElement>) => {
     if (maximized || e.button !== 0 || (e.target as HTMLElement).closest("button, [role=menu]")) return;

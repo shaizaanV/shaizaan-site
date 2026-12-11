@@ -1,4 +1,4 @@
-import { createContext, useCallback, useContext, useMemo, useRef, useState, type ReactNode } from "react";
+import { createContext, useCallback, useContext, useLayoutEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { playSfx, playSong, stopMusic, unlock, type Sfx } from "./audio";
 import { songs } from "./songs";
 
@@ -22,8 +22,11 @@ const SoundContext = createContext<SoundApi | null>(null);
 export function SoundProvider({ children }: { children: ReactNode }) {
   const [on, setOn] = useState(false);
   const [song, setSong] = useState<string | null>(null);
+  // Read by the stable callbacks below; synced after each commit.
   const onRef = useRef(on);
-  onRef.current = on;
+  useLayoutEffect(() => {
+    onRef.current = on;
+  }, [on]);
 
   const toggle = useCallback(() => {
     if (onRef.current) {

@@ -1,4 +1,4 @@
-import { useEffect, useRef } from "react";
+import { useEffect, useEffectEvent } from "react";
 
 // A tiny event bus so easter eggs can be triggered from anywhere (keyboard, terminal, drag).
 
@@ -11,11 +11,10 @@ export function emitEgg(egg: Egg): void {
 }
 
 export function useEgg(egg: Egg, handler: () => void): void {
-  const latest = useRef(handler);
-  latest.current = handler;
+  const onEgg = useEffectEvent(handler);
   useEffect(() => {
     const listener = (e: Event) => {
-      if ((e as CustomEvent<Egg>).detail === egg) latest.current();
+      if ((e as CustomEvent<Egg>).detail === egg) onEgg();
     };
     window.addEventListener(EVENT, listener);
     return () => window.removeEventListener(EVENT, listener);

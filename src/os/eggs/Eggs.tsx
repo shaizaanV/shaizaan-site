@@ -23,9 +23,9 @@ export function Eggs({ active }: { active: boolean }) {
   const [toast, setToast] = useState<string | null>(null);
   const [matcha, setMatcha] = useState(false);
   const [error, setError] = useState(false);
-  const toastTimer = useRef<number>();
-  const hapkidoTimer = useRef<number>();
-  const matchaTimer = useRef<number>();
+  const toastTimer = useRef<number | undefined>(undefined);
+  const hapkidoTimer = useRef<number | undefined>(undefined);
+  const matchaTimer = useRef<number | undefined>(undefined);
 
   const showToast = (text: string, ms = 3500) => {
     setToast(text);

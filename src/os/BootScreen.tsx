@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useEffectEvent, useMemo, useState } from "react";
 import { OS_NAME } from "./brand";
 import { PixelIcon } from "./PixelIcon";
 
@@ -22,7 +22,7 @@ const JOKES = [
 const BOOT_COUNT_KEY = "shaizintosh.bootCount";
 
 function nextJoke(): string {
-  let count = 0;
+  let count: number;
   try {
     count = Number(localStorage.getItem(BOOT_COUNT_KEY)) || 0;
     localStorage.setItem(BOOT_COUNT_KEY, String(count + 1));
@@ -38,11 +38,10 @@ export function BootScreen({ onDone }: { onDone: () => void }) {
   const [filled, setFilled] = useState(0);
   const [leaving, setLeaving] = useState(false);
   const lines = useMemo(() => ["Loading projects.dll…", `${nextJoke()}…`, "Mounting /youtube…", "Ready."], []);
-  const done = useRef(onDone);
-  done.current = onDone;
+  const finish = useEffectEvent(onDone);
 
   useEffect(() => {
-    const skip = () => done.current();
+    const skip = () => finish();
     window.addEventListener("keydown", skip);
     window.addEventListener("pointerdown", skip);
     const t = window.setTimeout(() => setShowBar(true), NAME_MS);
@@ -60,7 +59,7 @@ export function BootScreen({ onDone }: { onDone: () => void }) {
       return () => window.clearTimeout(t);
     }
     const t1 = window.setTimeout(() => setLeaving(true), HOLD_MS);
-    const t2 = window.setTimeout(() => done.current(), HOLD_MS + FADE_MS);
+    const t2 = window.setTimeout(() => finish(), HOLD_MS + FADE_MS);
     return () => {
       window.clearTimeout(t1);
       window.clearTimeout(t2);

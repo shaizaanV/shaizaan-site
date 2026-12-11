@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { useEgg } from "./eggs/events";
 import { useMediaQuery } from "./hooks";
 import { PixelIcon } from "./PixelIcon";
@@ -37,8 +37,10 @@ export function DeskChicken({ deskWidth }: { deskWidth: number }) {
   const pointer = useRef<{ x: number; at: number } | null>(null);
   const wake = useRef<() => void>(() => {});
   const sideTimers = useRef<number[]>([]);
-  width.current = deskWidth;
-  reducedRef.current = reduced;
+  useLayoutEffect(() => {
+    width.current = deskWidth;
+    reducedRef.current = reduced;
+  }, [deskWidth, reduced]);
 
   const later = (ms: number, fn: () => void) => {
     sideTimers.current.push(window.setTimeout(fn, ms));

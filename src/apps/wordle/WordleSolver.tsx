@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useReducer, useRef, useState, type CSSProperties, type FormEvent, type MouseEvent } from "react";
+import { useEffect, useEffectEvent, useMemo, useRef, useState, type CSSProperties, type FormEvent, type MouseEvent } from "react";
 import { useSound } from "../../os/sound";
 import type { AppProps } from "../registry";
 import {
@@ -63,23 +63,21 @@ function randomWord(not?: string): string {
 
 /** The solver's picks for each point in a game, cached by the guesses that led there. */
 function usePicks(key: string, candidates: readonly string[]) {
-  const cache = useRef(new Map<string, readonly Pick[]>([["", OPENING_PICKS]]));
-  const [, rerender] = useReducer((n: number) => n + 1, 0);
+  const [cache, setCache] = useState<ReadonlyMap<string, readonly Pick[]>>(() => new Map([["", OPENING_PICKS]]));
+  const ready = cache.has(key);
 
   useEffect(() => {
-    if (cache.current.has(key)) return;
+    if (ready) return;
     const controller = new AbortController();
     void rankGuessesAsync(candidates, controller.signal).then((picks) => {
-      if (!picks) return;
-      cache.current.set(key, picks);
-      rerender();
+      if (picks) setCache((prev) => new Map(prev).set(key, picks));
     });
     return () => controller.abort();
-  }, [key, candidates]);
+  }, [key, candidates, ready]);
 
   return {
-    current: cache.current.get(key) ?? null,
-    at: (k: string) => cache.current.get(k) ?? null,
+    current: cache.get(key) ?? null,
+    at: (k: string) => cache.get(k) ?? null,
   };
 }
 
@@ -116,13 +114,20 @@ export function WordleSolver({ params, setParams }: AppProps) {
   const contradiction = mode !== "play" && candidates.length === 0;
   const over = solved || contradiction || rows.length >= MAX_ROWS;
   const top = picks.current?.[0]?.word;
+  // Autoplay only ever runs in an unfinished Play game.
+  const autoOn = auto && !over && mode === "play";
 
-  // A new mode (from the buttons or the URL) starts with an empty row and the focus where typing goes.
-  useEffect(() => {
+  // A new mode (from the buttons or the URL) starts with an empty row...
+  const [shownMode, setShownMode] = useState(mode);
+  if (shownMode !== mode) {
+    setShownMode(mode);
     setDraft("");
     setMarks(ALL_GRAY);
     setAuto(false);
     setNotice(null);
+  }
+  // ...and with the focus where typing goes.
+  useEffect(() => {
     (mode === "finish" ? guessRef : rootRef).current?.focus({ preventScroll: true });
   }, [mode]);
 
@@ -232,26 +237,24 @@ export function WordleSolver({ params, setParams }: AppProps) {
   };
 
   // The physical keyboard works anywhere in this window, even after clicking its title bar.
-  const actions = useRef({ type, backspace, submit, mode });
-  actions.current = { type, backspace, submit, mode };
+  const onWindowKey = useEffectEvent((e: KeyboardEvent, scope: HTMLElement) => {
+    if (e.ctrlKey || e.metaKey || e.altKey || scope.classList.contains("is-moving")) return;
+    const target = e.target as HTMLElement;
+    if (target.closest("input, textarea, select, [role=menu]")) return;
+    if (mode === "finish") return; // that mode types into its own fields
+    if (e.key === "Enter" && !target.closest("button")) submit();
+    else if (e.key === "Backspace") backspace();
+    else if (/^[a-z]$/i.test(e.key)) type(e.key.toLowerCase());
+    else return;
+    e.preventDefault();
+  });
   useEffect(() => {
     const root = rootRef.current;
     if (!root) return;
     const scope = root.closest<HTMLElement>(".win") ?? root;
-    const onKeyDown = (e: KeyboardEvent) => {
-      if (e.ctrlKey || e.metaKey || e.altKey || scope.classList.contains("is-moving")) return;
-      const target = e.target as HTMLElement;
-      if (target.closest("input, textarea, select, [role=menu]")) return;
-      const { type, backspace, submit, mode } = actions.current;
-      if (mode === "finish") return; // that mode types into its own fields
-      if (e.key === "Enter" && !target.closest("button")) submit();
-      else if (e.key === "Backspace") backspace();
-      else if (/^[a-z]$/i.test(e.key)) type(e.key.toLowerCase());
-      else return;
-      e.preventDefault();
-    };
-    scope.addEventListener("keydown", onKeyDown);
-    return () => scope.removeEventListener("keydown", onKeyDown);
+    const listener = (e: KeyboardEvent) => onWindowKey(e, scope);
+    scope.addEventListener("keydown", listener);
+    return () => scope.removeEventListener("keydown", listener);
   }, []);
 
   // After a mouse click on a button, hand focus back so Enter submits instead of re-pressing it.
@@ -261,23 +264,19 @@ export function WordleSolver({ params, setParams }: AppProps) {
   };
 
   // "Watch it solve": types the top pick a letter at a time, then submits it.
+  const autoSubmit = useEffectEvent((word: string) => submit(word));
   useEffect(() => {
-    if (!auto) return;
-    if (over || mode !== "play") {
-      setAuto(false);
-      return;
-    }
-    if (!top) return; // still scoring
+    if (!autoOn || !top) return; // off, or still scoring
     const typing = top.startsWith(draft) && draft.length < 5;
     const id = window.setTimeout(
       () => {
-        if (draft === top) actions.current.submit(top);
+        if (draft === top) autoSubmit(top);
         else setDraft(typing ? top.slice(0, draft.length + 1) : "");
       },
       draft === top ? 500 : typing ? 90 : 0
     );
     return () => window.clearTimeout(id);
-  }, [auto, over, mode, top, draft]);
+  }, [autoOn, top, draft]);
 
   const keyMarks = useMemo(() => {
     const best = new Map<string, Mark>();
@@ -354,8 +353,8 @@ export function WordleSolver({ params, setParams }: AppProps) {
                   New word
                 </button>
                 {!over && (
-                  <button type="button" className="bevel primary" aria-pressed={auto} onClick={() => setAuto(!auto)}>
-                    {auto ? "Stop" : "Watch it solve"}
+                  <button type="button" className="bevel primary" aria-pressed={autoOn} onClick={() => setAuto(!autoOn)}>
+                    {autoOn ? "Stop" : "Watch it solve"}
                   </button>
                 )}
               </>

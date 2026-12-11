@@ -12,7 +12,7 @@ export function Mail(_props: AppProps) {
   const [body, setBody] = useState("");
   const [status, setStatus] = useState("");
   const addressRef = useRef<HTMLSpanElement>(null);
-  const timer = useRef<number>();
+  const timer = useRef<number | undefined>(undefined);
 
   useEffect(() => () => window.clearTimeout(timer.current), []);
 

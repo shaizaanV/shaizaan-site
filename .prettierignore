@@ -1,0 +1,5 @@
+dist
+package-lock.json
+# Data laid out by hand: one row of pixels, notes or words per line.
+src/apps/wordle/words.ts
+src/os/songs.ts

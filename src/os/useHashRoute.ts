@@ -35,9 +35,11 @@ export function useHashRoute(): void {
     return () => window.removeEventListener("hashchange", onHashChange);
   }, [open, initial]);
 
+  const focusedId = focused?.id;
+  const focusedParams = focused?.params;
   useEffect(() => {
-    const hash = focused ? `#${focused.id}${focused.params ? `/${focused.params}` : ""}` : "";
+    const hash = focusedId ? `#${focusedId}${focusedParams ? `/${focusedParams}` : ""}` : "";
     if (window.location.hash === hash) return;
     history.replaceState(null, "", hash || window.location.pathname + window.location.search);
-  }, [focused?.id, focused?.params]);
+  }, [focusedId, focusedParams]);
 }

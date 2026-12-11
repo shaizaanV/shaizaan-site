@@ -21,6 +21,8 @@ import "./bugSweeper.css";
 type Status = "ready" | "playing" | "won" | "lost";
 
 const LONG_PRESS_MS = 400;
+/** For event handlers: did `at` happen less than `ms` ago? */
+const within = (at: number, ms: number) => Date.now() - at < ms;
 const FACE: Record<Status, string> = { ready: ":)", playing: ":)", won: "B)", lost: "X(" };
 const bestKey = (level: Level) => `bugsweeper.best.${level.id}`;
 
@@ -44,7 +46,7 @@ export function BugSweeper(_props: AppProps) {
   const [focus, setFocus] = useState<[number, number]>([0, 0]);
   const [best, setBest] = useState<number | null>(() => readBest(level));
   const cells = useRef(new Map<string, HTMLButtonElement>());
-  const pressTimer = useRef<number>();
+  const pressTimer = useRef<number | undefined>(undefined);
   const longPressAt = useRef(0);
 
   const over = status === "won" || status === "lost";
@@ -108,14 +110,14 @@ export function BugSweeper(_props: AppProps) {
   };
 
   const onCellClick = (r: number, c: number) => {
-    if (Date.now() - longPressAt.current < 600) return; // the click that ends a long-press
+    if (within(longPressAt.current, 600)) return; // the click that ends a long-press
     if (flagMode) flag(r, c);
     else open(r, c);
   };
 
   const onContextMenu = (e: MouseEvent, r: number, c: number) => {
     e.preventDefault();
-    if (Date.now() - longPressAt.current < 600) return; // Android fires this after our own long-press
+    if (within(longPressAt.current, 600)) return; // Android fires this after our own long-press
     flag(r, c);
   };
 

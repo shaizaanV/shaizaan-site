@@ -79,7 +79,7 @@ function kick(dest: AudioNode, start: number): void {
 // ---------- sound effects ----------
 
 export type Sfx =
-  "open" | "close" | "minimize" | "boot" | "on" | "select" | "win" | "lose" | "cluck" | "chomp" | "kiai";
+  "open" | "close" | "minimize" | "boot" | "on" | "select" | "win" | "lose" | "cluck" | "chomp" | "powerup";
 
 const SFX: Record<Sfx, [note: string, at: number, dur: number][]> = {
   open: [
@@ -122,7 +122,7 @@ const SFX: Record<Sfx, [note: string, at: number, dur: number][]> = {
     ["C4", 0, 0.04],
     ["C4", 0.09, 0.04],
   ],
-  kiai: [
+  powerup: [
     ["G5", 0, 0.05],
     ["C6", 0.06, 0.06],
     ["G6", 0.13, 0.14],

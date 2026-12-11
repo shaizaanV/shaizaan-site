@@ -1,3 +1,4 @@
+import { OS_NAME } from "../os/brand";
 import { tracks } from "../content/tracks";
 import { songs } from "../os/songs";
 import { useSound } from "../os/sound";
@@ -13,7 +14,7 @@ export function Jukebox(_props: AppProps) {
   return (
     <div className="jukebox">
       <section className="radio" aria-labelledby="radio-title">
-        <h2 id="radio-title">Shaizintosh Radio</h2>
+        <h2 id="radio-title">{OS_NAME} Radio</h2>
         <p className="muted">Original chiptunes, made for this OS.</p>
 
         <div className={`radio__lcd${playing ? " is-playing" : ""}`}>

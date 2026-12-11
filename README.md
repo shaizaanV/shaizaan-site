@@ -1,6 +1,6 @@
 # shaizaan.com
 
-My portfolio, built as a retro desktop OS called **Shaizintosh**. Vite + React + TypeScript, deployed to GitHub Pages on every push to `main`.
+My portfolio, built as a retro desktop OS. Vite + React + TypeScript, deployed to GitHub Pages on every push to `main`.
 
 ## Run it
 

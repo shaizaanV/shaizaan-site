@@ -20,7 +20,7 @@ const KONAMI = [
   "b",
   "a",
 ];
-const HAPKIDO_MS = 6000;
+const KONAMI_MS = 6000;
 const MATCHA_MS = 3600;
 
 const isTyping = (target: EventTarget | null) =>
@@ -35,7 +35,7 @@ export function Eggs({ active }: { active: boolean }) {
   const [matcha, setMatcha] = useState(false);
   const [error, setError] = useState(false);
   const toastTimer = useRef<number | undefined>(undefined);
-  const hapkidoTimer = useRef<number | undefined>(undefined);
+  const konamiTimer = useRef<number | undefined>(undefined);
   const matchaTimer = useRef<number | undefined>(undefined);
 
   const showToast = (text: string, ms = 3500) => {
@@ -46,8 +46,8 @@ export function Eggs({ active }: { active: boolean }) {
 
   useEffect(
     () => () => {
-      [toastTimer, hapkidoTimer, matchaTimer].forEach((t) => window.clearTimeout(t.current));
-      document.documentElement.classList.remove("hapkido");
+      [toastTimer, konamiTimer, matchaTimer].forEach((t) => window.clearTimeout(t.current));
+      document.documentElement.classList.remove("konami");
     },
     []
   );
@@ -63,7 +63,7 @@ export function Eggs({ active }: { active: boolean }) {
       sequence = [...sequence, key].slice(-KONAMI.length);
       if (sequence.join() === KONAMI.join()) {
         sequence = [];
-        emitEgg("hapkido");
+        emitEgg("konami");
       }
       if (e.key === "`") {
         e.preventDefault();
@@ -82,18 +82,18 @@ export function Eggs({ active }: { active: boolean }) {
     return () => window.removeEventListener("keydown", onKeyDown);
   }, [active, open]);
 
-  useEgg("hapkido", () => {
-    sfx("kiai");
-    setCursor("belt");
-    document.documentElement.classList.remove("hapkido");
+  useEgg("konami", () => {
+    sfx("powerup");
+    setCursor("gold");
+    document.documentElement.classList.remove("konami");
     void document.documentElement.offsetWidth; // restart the window shake if it's already running
-    document.documentElement.classList.add("hapkido");
-    showToast("Hapkido mode: every window just got blocked and countered. Black belt cursor equipped.", HAPKIDO_MS);
-    window.clearTimeout(hapkidoTimer.current);
-    hapkidoTimer.current = window.setTimeout(() => {
-      document.documentElement.classList.remove("hapkido");
+    document.documentElement.classList.add("konami");
+    showToast("Cheat code accepted. Every window took a hit, and you unlocked the golden cursor.", KONAMI_MS);
+    window.clearTimeout(konamiTimer.current);
+    konamiTimer.current = window.setTimeout(() => {
+      document.documentElement.classList.remove("konami");
       setCursor("default");
-    }, HAPKIDO_MS);
+    }, KONAMI_MS);
   });
 
   useEgg("matcha", () => {

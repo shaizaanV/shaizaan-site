@@ -1,4 +1,6 @@
 import { useEffect, useRef, useState, type KeyboardEvent } from "react";
+import { projects } from "../content/projects";
+import { videos } from "../content/videos";
 import { OS_NAME } from "../os/brand";
 import { emitEgg } from "../os/eggs/events";
 import { apps, type AppProps } from "./registry";
@@ -9,13 +11,12 @@ interface Line {
   text: string;
 }
 
-const PROMPT = "guest@shaizintosh:~$";
+const PROMPT = "guest@shaizaan.com:~$";
 const BANNER = `${OS_NAME} Terminal v1.0. Type "help" to see what you can do.`;
 const bootedAt = Date.now();
 
 // A Map, not an object: "cat __proto__" must be a missing file, not Object.prototype.
 const FILES = new Map<string, string>([
-  ["one_piece.txt", "The One Piece is real. Chapter count: yes."],
   ["todo.txt", "1. Finish portfolio ✓\n2. Feed the desk chicken\n3. Sleep (pending since forever)"],
   ["secrets/nice_try.txt", "There are no secrets here. Except the Konami code. Oops."],
 ]);
@@ -26,7 +27,7 @@ const HELP = [
   "cat <file>           read a file",
   "open <app>           open an app (projects, about, tv, mail…)",
   "whoami / date / neofetch",
-  "matcha / hapkido     you'll see",
+  "matcha               you'll see",
   "sudo make me a samosa",
   "clear / exit",
 ].join("\n");
@@ -50,8 +51,11 @@ function run(input: string, ctx: { open: AppProps["open"]; clear: () => void }):
       return HELP;
     case "ls":
       if (/^(~\/)?secrets\/?$/.test(arg)) return "nice_try.txt";
+      if (/^(~\/)?projects\/?$/.test(arg)) return projects.map((p) => `${p.slug}/`).join("  ") || "(empty)";
+      if (/^(~\/)?videos\/?$/.test(arg))
+        return videos.map((v) => v.id).join("  ") || "(empty: ShaizTV is still compiling)";
       if (arg) return `ls: ${arg}: No such directory`;
-      return "projects/  videos/  secrets/  one_piece.txt  todo.txt";
+      return "projects/  videos/  secrets/  todo.txt";
     case "cat": {
       const file = arg.replace(/^~\//, "");
       if (!file) return "cat: which file? Try: cat todo.txt";
@@ -78,17 +82,14 @@ function run(input: string, ctx: { open: AppProps["open"]; clear: () => void }):
     case "matcha":
       emitEgg("matcha");
       return "Pouring…";
-    case "hapkido":
-      emitEgg("hapkido");
-      return "Kiai!";
     case "neofetch": {
       const mins = Math.round((Date.now() - bootedAt) / 60000);
       return [
-        "guest@shaizintosh",
-        "-----------------",
+        "guest@shaizaan.com",
+        "------------------",
         `OS: ${OS_NAME} 1.0 (Matcha)`,
-        "Host: shaizaan.com",
-        "Kernel: React 18",
+        "Host: GitHub Pages",
+        "Kernel: React 19",
         "Shell: shaizsh",
         `Uptime: ${mins} min`,
         `Packages: ${apps.filter((a) => a.menu !== false).length} apps, 1 chicken`,

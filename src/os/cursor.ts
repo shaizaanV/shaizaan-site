@@ -12,13 +12,13 @@ function cursorSvg(fill: string, ink: string): string {
 
 /**
  * Pixel arrow cursor; the "hand" variant is filled with the accent colour.
- * "belt" is the black-belt cursor from Hapkido mode.
+ * "gold" is the golden cursor the Konami code unlocks.
  */
-export function setCursor(variant: "default" | "belt" = "default"): void {
+export function setCursor(variant: "default" | "gold" = "default"): void {
   const css = getComputedStyle(document.documentElement);
   const ink = css.getPropertyValue("--ink").trim() || "#1d2419";
   const accent = css.getPropertyValue("--accent").trim() || "#e86a92";
-  const [fill, hand, outline] = variant === "belt" ? ["#1d1d1d", "#1d1d1d", "#ffffff"] : ["#ffffff", accent, ink];
+  const [fill, hand, outline] = variant === "gold" ? ["#f5c542", "#f5c542", "#1d2419"] : ["#ffffff", accent, ink];
   const root = document.documentElement.style;
   root.setProperty("--cursor", `${cursorSvg(fill, outline)}, default`);
   root.setProperty("--cursor-hand", `${cursorSvg(hand, outline)}, pointer`);

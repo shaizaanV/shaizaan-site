@@ -2,7 +2,7 @@ import { useEffect, useEffectEvent } from "react";
 
 // A tiny event bus so easter eggs can be triggered from anywhere (keyboard, terminal, drag).
 
-export type Egg = "matcha" | "hapkido" | "trash-drop" | "feed";
+export type Egg = "matcha" | "konami" | "trash-drop" | "feed";
 
 const EVENT = "shaizintosh:egg";
 

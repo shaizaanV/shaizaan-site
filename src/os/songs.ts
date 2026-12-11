@@ -1,4 +1,4 @@
-// Original chiptunes for Shaizintosh. Each song is a 4-bar loop of 16th-note steps (64 steps).
+// Original chiptunes for the shaizaan.com desktop. Each song is a 4-bar loop of 16th-note steps (64 steps).
 // Notes are [step, note, length in steps].
 
 import { midi } from "./audio";

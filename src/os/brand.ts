@@ -1,1 +1,1 @@
-export const OS_NAME = "Shaizintosh";
+export const OS_NAME = "shaizaan.com";

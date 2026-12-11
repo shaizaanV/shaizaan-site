@@ -18,9 +18,9 @@
     4px 4px 0 var(--ink);
 }
 
-/* ---------- Hapkido mode: windows block and counter ---------- */
+/* ---------- Konami code: every window takes a hit ---------- */
 
-@keyframes hapkido {
+@keyframes konami {
   0% {
     translate: 0 0;
     rotate: 0deg;
@@ -48,10 +48,10 @@
 }
 
 /* keeps win-in in the list so windows don't replay their open animation when the mode ends */
-.hapkido .win {
+.konami .win {
   animation:
     win-in 0.12s ease-out,
-    hapkido 0.6s steps(6) 1;
+    konami 0.6s steps(6) 1;
 }
 
 /* ---------- matcha pour ---------- */
@@ -146,7 +146,7 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .hapkido .win {
+  .konami .win {
     animation: none;
   }
 }

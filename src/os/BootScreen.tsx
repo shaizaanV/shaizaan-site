@@ -11,13 +11,13 @@ const FADE_MS = 200;
 // One joke per boot, rotating, so a Restart shows something new.
 const JOKES = [
   "Brewing tiramisu_matcha.sys",
-  "Calibrating Hapkido reflexes",
-  "Reading One Piece chapter 1,000-something",
+  "Teaching the desk chicken to type",
+  "Calculating the best opening word (it's RAISE)",
   "Feeding the desk chicken",
   "Reheating samosas",
   "Compiling C++ (this may take a while)",
   "Defragmenting Minecraft world",
-  "Becoming 10x More Preformative",
+  "Becoming 10x More Performative",
 ];
 const BOOT_COUNT_KEY = "shaizintosh.bootCount";
 

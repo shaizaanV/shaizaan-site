@@ -98,22 +98,28 @@ export function WindowProvider({ children }: { children: ReactNode }) {
   const openers = useRef(new Map<AppId, HTMLElement>());
   const { sfx } = useSound();
 
-  const open = useCallback((id: AppId, params?: string) => {
-    const active = document.activeElement;
-    if (active instanceof HTMLElement && active !== document.body) openers.current.set(id, active);
-    dispatch({ type: "open", id, params });
-    sfx("open");
-  }, [sfx]);
+  const open = useCallback(
+    (id: AppId, params?: string) => {
+      const active = document.activeElement;
+      if (active instanceof HTMLElement && active !== document.body) openers.current.set(id, active);
+      dispatch({ type: "open", id, params });
+      sfx("open");
+    },
+    [sfx]
+  );
 
-  const close = useCallback((id: AppId) => {
-    dispatch({ type: "close", id });
-    sfx("close");
-    const opener = openers.current.get(id);
-    openers.current.delete(id);
-    requestAnimationFrame(() => {
-      if (opener?.isConnected) opener.focus();
-    });
-  }, [sfx]);
+  const close = useCallback(
+    (id: AppId) => {
+      dispatch({ type: "close", id });
+      sfx("close");
+      const opener = openers.current.get(id);
+      openers.current.delete(id);
+      requestAnimationFrame(() => {
+        if (opener?.isConnected) opener.focus();
+      });
+    },
+    [sfx]
+  );
 
   const api = useMemo<WindowApi>(() => {
     const visible = state.windows.filter((w) => !w.minimized);

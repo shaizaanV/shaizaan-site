@@ -15,17 +15,17 @@ npm run preview  # serve the production build locally
 
 Everything you'd normally edit lives in `src/content/`. Each file has comments explaining its fields.
 
-| To add…                      | Edit                          | Notes |
-| ---------------------------- | ----------------------------- | ----- |
-| A project                    | `src/content/projects.ts`     | Copy a sample, fill it in, delete `draft: true`. Screenshots go in `public/` (`image: "/shot.png"` + `imageAlt`). Shareable at `shaizaan.com/#projects/<slug>`. |
-| A YouTube video              | `src/content/videos.ts`       | Just the id from `watch?v=…` and a title. ShaizTV switches from "compiling" to the full TV page automatically. |
-| A Spotify link / new song    | `src/content/tracks.ts`       | Paste a link into `spotify` and a button appears. |
-| Bio text                     | `src/content/about.ts`        | One string per paragraph. |
-| A skill                      | `src/content/skills.ts`       | `icon` is the short code shown in the slot. |
-| Interests                    | `src/content/interests.ts`    | One log per tab. |
-| Socials / email              | `src/content/socials.ts`      | Used by the socials island, Mail and ShaizTV. |
-| Boot screen jokes            | `src/os/BootScreen.tsx`       | `JOKES` list near the top. |
-| Chiptune songs               | `src/os/songs.ts`             | Notes are `[step, note, length]` in 16th-note steps. |
+| To add…                   | Edit                       | Notes                                                                                                                                                           |
+| ------------------------- | -------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| A project                 | `src/content/projects.ts`  | Copy a sample, fill it in, delete `draft: true`. Screenshots go in `public/` (`image: "/shot.png"` + `imageAlt`). Shareable at `shaizaan.com/#projects/<slug>`. |
+| A YouTube video           | `src/content/videos.ts`    | Just the id from `watch?v=…` and a title. ShaizTV switches from "compiling" to the full TV page automatically.                                                  |
+| A Spotify link / new song | `src/content/tracks.ts`    | Paste a link into `spotify` and a button appears.                                                                                                               |
+| Bio text                  | `src/content/about.ts`     | One string per paragraph.                                                                                                                                       |
+| A skill                   | `src/content/skills.ts`    | `icon` is the short code shown in the slot.                                                                                                                     |
+| Interests                 | `src/content/interests.ts` | One log per tab.                                                                                                                                                |
+| Socials / email           | `src/content/socials.ts`   | Used by the socials island, Mail and ShaizTV.                                                                                                                   |
+| Boot screen jokes         | `src/os/BootScreen.tsx`    | `JOKES` list near the top.                                                                                                                                      |
+| Chiptune songs            | `src/os/songs.ts`          | Notes are `[step, note, length]` in 16th-note steps.                                                                                                            |
 
 ## How it's put together
 

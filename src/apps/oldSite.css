@@ -33,7 +33,9 @@
   color: #ffd700;
   font-family: var(--f-display);
   font-size: clamp(18px, 6cqi, 30px);
-  text-shadow: 0 0 4px rgb(255 215 0 / 0.9), 0 0 14px rgb(255 215 0 / 0.55);
+  text-shadow:
+    0 0 4px rgb(255 215 0 / 0.9),
+    0 0 14px rgb(255 215 0 / 0.55);
 }
 
 .oldsite__status {

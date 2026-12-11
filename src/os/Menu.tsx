@@ -78,7 +78,13 @@ export function Menu({ items, children, label, buttonClassName, placement = "dow
         {children}
       </button>
       {open && (
-        <ul id={listId} ref={listRef} role="menu" className={`menu__list menu__list--${placement}`} onKeyDown={onKeyDown}>
+        <ul
+          id={listId}
+          ref={listRef}
+          role="menu"
+          className={`menu__list menu__list--${placement}`}
+          onKeyDown={onKeyDown}
+        >
           {items.map((item) => (
             <li role="none" key={item.label}>
               <button

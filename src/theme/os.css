@@ -67,7 +67,10 @@ a {
 .bevel {
   border: 0;
   background: var(--chrome);
-  box-shadow: inset -2px -2px 0 var(--lo), inset 2px 2px 0 var(--hi), 0 0 0 1px var(--ink);
+  box-shadow:
+    inset -2px -2px 0 var(--lo),
+    inset 2px 2px 0 var(--hi),
+    0 0 0 1px var(--ink);
 }
 
 button.bevel,
@@ -85,7 +88,10 @@ a.bevel {
 
 .bevel:is(button, a):active,
 button.bevel[aria-pressed="true"] {
-  box-shadow: inset 2px 2px 0 var(--lo), inset -2px -2px 0 var(--hi), 0 0 0 1px var(--ink);
+  box-shadow:
+    inset 2px 2px 0 var(--lo),
+    inset -2px -2px 0 var(--hi),
+    0 0 0 1px var(--ink);
 }
 
 .bevel:is(button, a).primary {
@@ -94,7 +100,9 @@ button.bevel[aria-pressed="true"] {
 }
 
 .bevel-in {
-  box-shadow: inset 1px 1px 0 var(--lo), inset -1px -1px 0 var(--hi);
+  box-shadow:
+    inset 1px 1px 0 var(--lo),
+    inset -1px -1px 0 var(--hi);
 }
 
 /* ---------- layout ---------- */
@@ -186,7 +194,10 @@ button.bevel[aria-pressed="true"] {
   width: 290px;
   padding: 3px;
   background: var(--chrome);
-  box-shadow: inset -2px -2px 0 var(--lo), inset 2px 2px 0 var(--hi), 0 0 0 1px var(--ink),
+  box-shadow:
+    inset -2px -2px 0 var(--lo),
+    inset 2px 2px 0 var(--hi),
+    0 0 0 1px var(--ink),
     4px 4px 0 rgb(29 36 25 / 0.2);
 }
 
@@ -222,7 +233,10 @@ button.bevel[aria-pressed="true"] {
   max-width: 100%;
   padding: 3px;
   background: var(--chrome);
-  box-shadow: inset -2px -2px 0 var(--lo), inset 2px 2px 0 var(--hi), 0 0 0 1px var(--ink),
+  box-shadow:
+    inset -2px -2px 0 var(--lo),
+    inset 2px 2px 0 var(--hi),
+    0 0 0 1px var(--ink),
     4px 4px 0 rgb(29 36 25 / 0.2);
   animation: win-in 0.12s ease-out;
 }
@@ -349,7 +363,10 @@ button.bevel[aria-pressed="true"] {
   padding: 3px;
   list-style: none;
   background: var(--chrome);
-  box-shadow: inset -2px -2px 0 var(--lo), inset 2px 2px 0 var(--hi), 0 0 0 1px var(--ink),
+  box-shadow:
+    inset -2px -2px 0 var(--lo),
+    inset 2px 2px 0 var(--hi),
+    0 0 0 1px var(--ink),
     3px 3px 0 rgb(29 36 25 / 0.25);
   font-family: var(--f-body);
   font-size: 15px;
@@ -389,7 +406,9 @@ button.bevel[aria-pressed="true"] {
   min-height: var(--taskbar-h);
   padding: 4px 4px calc(4px + env(safe-area-inset-bottom, 0px));
   background: var(--chrome);
-  box-shadow: inset 0 2px 0 var(--hi), 0 -1px 0 var(--ink);
+  box-shadow:
+    inset 0 2px 0 var(--hi),
+    0 -1px 0 var(--ink);
 }
 
 .taskbar__start {
@@ -518,7 +537,10 @@ button.snd[aria-pressed="true"] {
   gap: 3px;
   padding: 4px;
   background: var(--paper);
-  box-shadow: inset 2px 2px 0 var(--lo), inset -2px -2px 0 var(--hi), 0 0 0 1px var(--ink);
+  box-shadow:
+    inset 2px 2px 0 var(--lo),
+    inset -2px -2px 0 var(--hi),
+    0 0 0 1px var(--ink);
 }
 
 .boot__bar i {

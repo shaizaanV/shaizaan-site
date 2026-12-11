@@ -26,7 +26,10 @@
   padding: 4px 8px;
   overflow-wrap: anywhere;
   background: var(--paper);
-  box-shadow: inset 2px 2px 0 var(--lo), inset -2px -2px 0 var(--hi), 0 0 0 1px var(--ink);
+  box-shadow:
+    inset 2px 2px 0 var(--lo),
+    inset -2px -2px 0 var(--hi),
+    0 0 0 1px var(--ink);
   font-size: 16px;
 }
 
@@ -48,7 +51,10 @@
   background: var(--paper);
   color: var(--ink);
   font: inherit;
-  box-shadow: inset 2px 2px 0 var(--lo), inset -2px -2px 0 var(--hi), 0 0 0 1px var(--ink);
+  box-shadow:
+    inset 2px 2px 0 var(--lo),
+    inset -2px -2px 0 var(--hi),
+    0 0 0 1px var(--ink);
   resize: vertical;
 }
 

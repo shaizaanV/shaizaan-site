@@ -27,7 +27,10 @@
   padding: 10px 12px;
   background: #1f3a1c;
   color: #c8f0b4;
-  box-shadow: inset 2px 2px 0 var(--lo), inset -2px -2px 0 var(--hi), 0 0 0 1px var(--ink);
+  box-shadow:
+    inset 2px 2px 0 var(--lo),
+    inset -2px -2px 0 var(--hi),
+    0 0 0 1px var(--ink);
 }
 
 .radio__now {

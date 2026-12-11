@@ -8,7 +8,18 @@ import { emitEgg, useEgg } from "./events";
 import { Screensaver } from "./Screensaver";
 import "./eggs.css";
 
-const KONAMI = ["ArrowUp", "ArrowUp", "ArrowDown", "ArrowDown", "ArrowLeft", "ArrowRight", "ArrowLeft", "ArrowRight", "b", "a"];
+const KONAMI = [
+  "ArrowUp",
+  "ArrowUp",
+  "ArrowDown",
+  "ArrowDown",
+  "ArrowLeft",
+  "ArrowRight",
+  "ArrowLeft",
+  "ArrowRight",
+  "b",
+  "a",
+];
 const HAPKIDO_MS = 6000;
 const MATCHA_MS = 3600;
 

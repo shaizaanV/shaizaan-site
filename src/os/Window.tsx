@@ -116,7 +116,9 @@ export function Window({ win, isFront, isMobile, desk }: WindowProps) {
   ];
 
   const AppComponent = app.component;
-  const classes = ["win", isFront && "is-front", maximized && "is-max", moving && "is-moving"].filter(Boolean).join(" ");
+  const classes = ["win", isFront && "is-front", maximized && "is-max", moving && "is-moving"]
+    .filter(Boolean)
+    .join(" ");
 
   return (
     <section
@@ -143,7 +145,12 @@ export function Window({ win, isFront, isMobile, desk }: WindowProps) {
         <span className="win__title" id={titleId}>
           {app.title}
         </span>
-        <button type="button" className="bevel win__btn" aria-label={`Minimize ${app.title}`} onClick={() => wm.minimize(win.id)}>
+        <button
+          type="button"
+          className="bevel win__btn"
+          aria-label={`Minimize ${app.title}`}
+          onClick={() => wm.minimize(win.id)}
+        >
           _
         </button>
         {!isMobile && (
@@ -156,7 +163,12 @@ export function Window({ win, isFront, isMobile, desk }: WindowProps) {
             {win.maximized ? "=" : "□"}
           </button>
         )}
-        <button type="button" className="bevel win__btn" aria-label={`Close ${app.title}`} onClick={() => wm.close(win.id)}>
+        <button
+          type="button"
+          className="bevel win__btn"
+          aria-label={`Close ${app.title}`}
+          onClick={() => wm.close(win.id)}
+        >
           x
         </button>
       </div>

@@ -29,7 +29,10 @@
   padding: 3px;
   overflow: hidden;
   background: var(--paper);
-  box-shadow: inset 2px 2px 0 var(--lo), inset -2px -2px 0 var(--hi), 0 0 0 1px var(--ink);
+  box-shadow:
+    inset 2px 2px 0 var(--lo),
+    inset -2px -2px 0 var(--hi),
+    0 0 0 1px var(--ink);
 }
 
 .compiling__bar i {

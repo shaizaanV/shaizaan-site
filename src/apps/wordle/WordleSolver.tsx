@@ -1,4 +1,13 @@
-import { useEffect, useEffectEvent, useMemo, useRef, useState, type CSSProperties, type FormEvent, type MouseEvent } from "react";
+import {
+  useEffect,
+  useEffectEvent,
+  useMemo,
+  useRef,
+  useState,
+  type CSSProperties,
+  type FormEvent,
+  type MouseEvent,
+} from "react";
 import { useSound } from "../../os/sound";
 import type { AppProps } from "../registry";
 import {
@@ -45,7 +54,10 @@ const KEY_ROWS = ["qwertyuiop", "asdfghjkl", "zxcvbnm"];
 
 // The Python's feedback letters: R = wrong (gray), Y = yellow, G = green.
 const RYG = "RYG";
-const toRyg = (code: PatternCode) => decode(code).map((m) => RYG[m]).join("");
+const toRyg = (code: PatternCode) =>
+  decode(code)
+    .map((m) => RYG[m])
+    .join("");
 const fromRyg = (codes: string) => [...codes].map((c) => RYG.indexOf(c) as Mark);
 
 const bits = (b: number) => b.toFixed(2);
@@ -203,14 +215,22 @@ export function WordleSolver({ params, setParams }: AppProps) {
 
   // Finish mode: one guess + its R/Y/G code per row, like get_user_feedback() in the Python.
   const onGuessInput = (value: string) => {
-    const next = value.toLowerCase().replace(/[^a-z]/g, "").slice(0, 5);
+    const next = value
+      .toLowerCase()
+      .replace(/[^a-z]/g, "")
+      .slice(0, 5);
     if (next.length === 5 && entryGuess.length < 5) colorsRef.current?.focus();
     setEntryGuess(next);
     setNotice(null);
   };
 
   const onColorsInput = (value: string) => {
-    setEntryColors(value.toUpperCase().replace(/[^RYG]/g, "").slice(0, 5));
+    setEntryColors(
+      value
+        .toUpperCase()
+        .replace(/[^RYG]/g, "")
+        .slice(0, 5)
+    );
     setNotice(null);
   };
 
@@ -329,7 +349,8 @@ export function WordleSolver({ params, setParams }: AppProps) {
         ? `${upper(last.guess)}: ${words(candidates.length)} left. Add your next guess once you've played it.`
         : "Partway through a game? Enter each guess you've made and its colors as R, Y or G.";
     else if (draft.length === 5) status = "Click each tile until it matches the colors you got, then press Enter.";
-    else if (last) status = `${upper(last.guess)}: ${words(candidates.length)} left. Type your next guess, or pick one.`;
+    else if (last)
+      status = `${upper(last.guess)}: ${words(candidates.length)} left. Type your next guess, or pick one.`;
     else status = "Type the guess you played (or pick one), set its colors, and press Enter.";
   }
 
@@ -341,7 +362,13 @@ export function WordleSolver({ params, setParams }: AppProps) {
         <div className="wsolver__bar">
           <div className="wsolver__modes" role="group" aria-label="Mode">
             {MODES.map((m) => (
-              <button key={m.id} type="button" className="bevel" aria-pressed={mode === m.id} onClick={() => setParams(m.param)}>
+              <button
+                key={m.id}
+                type="button"
+                className="bevel"
+                aria-pressed={mode === m.id}
+                onClick={() => setParams(m.param)}
+              >
                 {m.label}
               </button>
             ))}
@@ -353,7 +380,12 @@ export function WordleSolver({ params, setParams }: AppProps) {
                   New word
                 </button>
                 {!over && (
-                  <button type="button" className="bevel primary" aria-pressed={autoOn} onClick={() => setAuto(!autoOn)}>
+                  <button
+                    type="button"
+                    className="bevel primary"
+                    aria-pressed={autoOn}
+                    onClick={() => setAuto(!autoOn)}
+                  >
                     {autoOn ? "Stop" : "Watch it solve"}
                   </button>
                 )}
@@ -363,7 +395,12 @@ export function WordleSolver({ params, setParams }: AppProps) {
                 <button type="button" className="bevel" disabled={!last} onClick={undo}>
                   Undo
                 </button>
-                <button type="button" className="bevel" disabled={!last && !draft && !entryGuess && !entryColors} onClick={restart}>
+                <button
+                  type="button"
+                  className="bevel"
+                  disabled={!last && !draft && !entryGuess && !entryColors}
+                  onClick={restart}
+                >
                   Start over
                 </button>
               </>
@@ -384,7 +421,9 @@ export function WordleSolver({ params, setParams }: AppProps) {
                 : mode === "solve"
                   ? marks
                   : mode === "finish"
-                    ? Array.from({ length: 5 }, (_, i) => (entryColors[i] ? (RYG.indexOf(entryColors[i]!) as Mark) : undefined))
+                    ? Array.from({ length: 5 }, (_, i) =>
+                        entryColors[i] ? (RYG.indexOf(entryColors[i]!) as Mark) : undefined
+                      )
                     : null;
             const left = row ? steps[r + 1]!.length : null;
             return (
@@ -392,10 +431,17 @@ export function WordleSolver({ params, setParams }: AppProps) {
                 {row && (
                   <span className="sr-only">
                     Guess {r + 1}: {upper(row.guess)}.{" "}
-                    {decode(row.pattern).map((m, i) => `${upper(row.guess[i]!)} ${MARK_NAMES[m]}`).join(", ")}. {words(left!)} left.
+                    {decode(row.pattern)
+                      .map((m, i) => `${upper(row.guess[i]!)} ${MARK_NAMES[m]}`)
+                      .join(", ")}
+                    . {words(left!)} left.
                   </span>
                 )}
-                {current && <span className="sr-only">Guess {r + 1}: {letters ? upper(letters) : "empty"}.</span>}
+                {current && (
+                  <span className="sr-only">
+                    Guess {r + 1}: {letters ? upper(letters) : "empty"}.
+                  </span>
+                )}
                 {Array.from({ length: 5 }, (_, i) => {
                   const ch = letters[i] ?? "";
                   const mark = rowMarks && ch ? rowMarks[i] : undefined;
@@ -510,7 +556,8 @@ export function WordleSolver({ params, setParams }: AppProps) {
               Add guess
             </button>
             <p id="wsolver-ryg" className="wsolver__legend muted">
-              <span>R = wrong (not in the word)</span> · <span>Y = yellow (wrong spot)</span> · <span>G = green (right spot)</span>
+              <span>R = wrong (not in the word)</span> · <span>Y = yellow (wrong spot)</span> ·{" "}
+              <span>G = green (right spot)</span>
             </p>
           </form>
         ) : (
@@ -538,7 +585,12 @@ export function WordleSolver({ params, setParams }: AppProps) {
                   );
                 })}
                 {r === 2 && (
-                  <button type="button" className="bevel wsolver__key wsolver__key--wide" aria-label="Delete letter" onClick={backspace}>
+                  <button
+                    type="button"
+                    className="bevel wsolver__key wsolver__key--wide"
+                    aria-label="Delete letter"
+                    onClick={backspace}
+                  >
                     Del
                   </button>
                 )}

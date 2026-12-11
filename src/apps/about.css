@@ -18,7 +18,10 @@
   background: var(--desk);
   background-image: radial-gradient(var(--desk-dot) 1px, transparent 1.6px);
   background-size: 6px 6px;
-  box-shadow: inset 2px 2px 0 var(--lo), inset -2px -2px 0 var(--hi), 0 0 0 1px var(--ink);
+  box-shadow:
+    inset 2px 2px 0 var(--lo),
+    inset -2px -2px 0 var(--hi),
+    0 0 0 1px var(--ink);
 }
 
 .about__head h2 {
@@ -62,7 +65,9 @@
   padding: 8px;
   list-style: none;
   background: var(--chrome);
-  box-shadow: inset 2px 2px 0 var(--lo), inset -2px -2px 0 var(--hi);
+  box-shadow:
+    inset 2px 2px 0 var(--lo),
+    inset -2px -2px 0 var(--hi);
 }
 
 .inventory__slot {
@@ -71,7 +76,10 @@
   gap: 4px;
   padding: 10px 4px 8px;
   background: var(--paper);
-  box-shadow: inset -2px -2px 0 var(--lo), inset 2px 2px 0 var(--hi), 0 0 0 1px var(--ink);
+  box-shadow:
+    inset -2px -2px 0 var(--lo),
+    inset 2px 2px 0 var(--hi),
+    0 0 0 1px var(--ink);
   transition: transform 0.12s ease-out;
 }
 

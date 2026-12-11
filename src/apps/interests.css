@@ -27,13 +27,19 @@
 .interests__tab[aria-selected="true"] {
   background: var(--paper);
   font-weight: 600;
-  box-shadow: inset 2px 2px 0 var(--lo), inset -2px -2px 0 var(--hi), 0 0 0 1px var(--ink);
+  box-shadow:
+    inset 2px 2px 0 var(--lo),
+    inset -2px -2px 0 var(--hi),
+    0 0 0 1px var(--ink);
 }
 
 .interests__panel {
   padding: 14px;
   background: var(--paper);
-  box-shadow: inset -2px -2px 0 var(--lo), inset 2px 2px 0 var(--hi), 0 0 0 1px var(--ink);
+  box-shadow:
+    inset -2px -2px 0 var(--lo),
+    inset 2px 2px 0 var(--hi),
+    0 0 0 1px var(--ink);
 }
 
 .interests__panel:focus-visible {

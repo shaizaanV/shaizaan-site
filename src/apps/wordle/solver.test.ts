@@ -1,5 +1,15 @@
 import { describe, expect, it } from "vitest";
-import { OPENING_PICKS, SOLVED, decode, encode, entropy, filterCandidates, getPattern, rankGuesses, type Mark } from "./solver";
+import {
+  OPENING_PICKS,
+  SOLVED,
+  decode,
+  encode,
+  entropy,
+  filterCandidates,
+  getPattern,
+  rankGuesses,
+  type Mark,
+} from "./solver";
 import { WORDS } from "./words";
 
 const RYG = "RYG";

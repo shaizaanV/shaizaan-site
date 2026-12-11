@@ -97,7 +97,9 @@ export function Mail(_props: AppProps) {
           Open in my mail app
         </a>
       </div>
-      <p className="mail__note muted">This opens your own email app with everything filled in. Nothing is sent from this site.</p>
+      <p className="mail__note muted">
+        This opens your own email app with everything filled in. Nothing is sent from this site.
+      </p>
 
       <section className="mail__socials" aria-labelledby="mail-socials">
         <h3 id="mail-socials">Rather DM?</h3>

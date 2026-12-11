@@ -92,7 +92,9 @@
   padding: 0;
   border: 0;
   background: var(--paper);
-  box-shadow: inset 2px 2px 0 var(--lo), inset -2px -2px 0 var(--chrome);
+  box-shadow:
+    inset 2px 2px 0 var(--lo),
+    inset -2px -2px 0 var(--chrome);
   color: var(--ink);
   font-family: var(--f-display);
   font-size: calc(var(--tile) * 0.5);
@@ -105,7 +107,10 @@
 }
 
 .wsolver__tile[data-mark] {
-  box-shadow: inset -2px -2px 0 rgb(0 0 0 / 0.3), inset 2px 2px 0 rgb(255 255 255 / 0.35), 0 0 0 1px var(--ink);
+  box-shadow:
+    inset -2px -2px 0 rgb(0 0 0 / 0.3),
+    inset 2px 2px 0 rgb(255 255 255 / 0.35),
+    0 0 0 1px var(--ink);
 }
 
 .wsolver__tile[data-mark="0"] {
@@ -125,7 +130,9 @@
 
 /* colours land left to right when a guess is submitted */
 .wsolver__row.is-done .wsolver__tile {
-  transition: background-color 0.18s, color 0.18s;
+  transition:
+    background-color 0.18s,
+    color 0.18s;
   transition-delay: calc(var(--i) * 70ms);
 }
 
@@ -328,7 +335,9 @@ button.wsolver__tile:focus-visible {
   padding: 6px 8px;
   border: 0;
   background: var(--paper);
-  box-shadow: inset 2px 2px 0 var(--lo), inset -2px -2px 0 var(--chrome);
+  box-shadow:
+    inset 2px 2px 0 var(--lo),
+    inset -2px -2px 0 var(--chrome);
   color: var(--ink);
   font-family: var(--f-display);
   font-size: 20px;

@@ -7,7 +7,7 @@ import "./oldSite.css";
 // The retired cyberpunk skyline from v1 of shaizaan.com, redrawn on a canvas.
 
 function seeded(seed: number) {
-  return () => ((seed = (seed * 16807) % 2147483647) / 2147483647);
+  return () => (seed = (seed * 16807) % 2147483647) / 2147483647;
 }
 
 interface Star {

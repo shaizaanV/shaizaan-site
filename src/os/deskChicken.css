@@ -93,7 +93,9 @@
   color: var(--ink);
   font-size: 14px;
   white-space: nowrap;
-  box-shadow: 0 0 0 1px var(--ink), 2px 2px 0 var(--ink);
+  box-shadow:
+    0 0 0 1px var(--ink),
+    2px 2px 0 var(--ink);
 }
 
 .chicken__bubble::after {

@@ -167,7 +167,13 @@ export function BugSweeper(_props: AppProps) {
     <div className="sweeper">
       <div className="sweeper__levels" role="group" aria-label="Difficulty">
         {LEVELS.map((l) => (
-          <button key={l.id} type="button" className="bevel" aria-pressed={l.id === level.id} onClick={() => newGame(l)}>
+          <button
+            key={l.id}
+            type="button"
+            className="bevel"
+            aria-pressed={l.id === level.id}
+            onClick={() => newGame(l)}
+          >
             {l.label}
           </button>
         ))}

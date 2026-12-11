@@ -78,20 +78,63 @@ function kick(dest: AudioNode, start: number): void {
 
 // ---------- sound effects ----------
 
-export type Sfx = "open" | "close" | "minimize" | "boot" | "on" | "select" | "win" | "lose" | "cluck" | "chomp" | "kiai";
+export type Sfx =
+  "open" | "close" | "minimize" | "boot" | "on" | "select" | "win" | "lose" | "cluck" | "chomp" | "kiai";
 
 const SFX: Record<Sfx, [note: string, at: number, dur: number][]> = {
-  open: [["C5", 0, 0.05], ["G5", 0.05, 0.08]],
-  close: [["G5", 0, 0.05], ["C5", 0.05, 0.08]],
-  minimize: [["E5", 0, 0.04], ["C5", 0.04, 0.04], ["G4", 0.08, 0.06]],
+  open: [
+    ["C5", 0, 0.05],
+    ["G5", 0.05, 0.08],
+  ],
+  close: [
+    ["G5", 0, 0.05],
+    ["C5", 0.05, 0.08],
+  ],
+  minimize: [
+    ["E5", 0, 0.04],
+    ["C5", 0.04, 0.04],
+    ["G4", 0.08, 0.06],
+  ],
   select: [["A5", 0, 0.03]],
-  on: [["C5", 0, 0.08], ["E5", 0.08, 0.08], ["G5", 0.16, 0.12]],
-  win: [["C5", 0, 0.08], ["E5", 0.08, 0.08], ["G5", 0.16, 0.08], ["C6", 0.24, 0.08], ["G5", 0.32, 0.08], ["C6", 0.4, 0.3]],
-  lose: [["E4", 0, 0.12], ["C4", 0.12, 0.12], ["A3", 0.24, 0.35]],
-  cluck: [["A5", 0, 0.04], ["E6", 0.05, 0.05]],
-  chomp: [["C4", 0, 0.04], ["C4", 0.09, 0.04]],
-  kiai: [["G5", 0, 0.05], ["C6", 0.06, 0.06], ["G6", 0.13, 0.14]],
-  boot: [["C5", 0, 0.12], ["G4", 0.12, 0.12], ["C5", 0.24, 0.12], ["E5", 0.36, 0.12], ["G5", 0.48, 0.12], ["C6", 0.6, 0.4]],
+  on: [
+    ["C5", 0, 0.08],
+    ["E5", 0.08, 0.08],
+    ["G5", 0.16, 0.12],
+  ],
+  win: [
+    ["C5", 0, 0.08],
+    ["E5", 0.08, 0.08],
+    ["G5", 0.16, 0.08],
+    ["C6", 0.24, 0.08],
+    ["G5", 0.32, 0.08],
+    ["C6", 0.4, 0.3],
+  ],
+  lose: [
+    ["E4", 0, 0.12],
+    ["C4", 0.12, 0.12],
+    ["A3", 0.24, 0.35],
+  ],
+  cluck: [
+    ["A5", 0, 0.04],
+    ["E6", 0.05, 0.05],
+  ],
+  chomp: [
+    ["C4", 0, 0.04],
+    ["C4", 0.09, 0.04],
+  ],
+  kiai: [
+    ["G5", 0, 0.05],
+    ["C6", 0.06, 0.06],
+    ["G6", 0.13, 0.14],
+  ],
+  boot: [
+    ["C5", 0, 0.12],
+    ["G4", 0.12, 0.12],
+    ["C5", 0.24, 0.12],
+    ["E5", 0.36, 0.12],
+    ["G5", 0.48, 0.12],
+    ["C6", 0.6, 0.4],
+  ],
 };
 
 export function playSfx(name: Sfx): void {
@@ -133,8 +176,10 @@ export function playSong(song: Song): void {
     const prev = byStep.get(step);
     byStep.set(step, prev ? (t) => (prev(t), fn(t)) : fn);
   };
-  for (const [step, note, len] of song.lead) add(step, (t) => tone(out, midi(note), t, len * stepDur * 0.95, "square", 0.07));
-  for (const [step, note, len] of song.bass) add(step, (t) => tone(out, midi(note), t, len * stepDur * 0.9, "triangle", 0.22));
+  for (const [step, note, len] of song.lead)
+    add(step, (t) => tone(out, midi(note), t, len * stepDur * 0.95, "square", 0.07));
+  for (const [step, note, len] of song.bass)
+    add(step, (t) => tone(out, midi(note), t, len * stepDur * 0.9, "triangle", 0.22));
   song.chords.forEach((chord, bar) => {
     for (let i = 0; i < 16; i++) {
       const note = chord[i % chord.length]!;

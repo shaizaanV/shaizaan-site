@@ -103,7 +103,10 @@ function entropyOf(guess: Uint8Array, candidates: readonly Uint8Array[]): number
 /** Expected bits from guessing `guess` (any five letters) against these candidates. */
 export function entropy(guess: string, candidates: readonly string[]): number {
   if (candidates.length === 0) return 0;
-  return entropyOf(toCodes(guess), candidates.map((w) => WORD_CODES[INDEX.get(w)!]!));
+  return entropyOf(
+    toCodes(guess),
+    candidates.map((w) => WORD_CODES[INDEX.get(w)!]!)
+  );
 }
 
 /**
@@ -149,7 +152,11 @@ const nextTask = () =>
  * out almost nothing and leaves ~2,300 words to score, which takes about half a second.
  * Resolves to null if `signal` aborts first.
  */
-export async function rankGuessesAsync(candidates: readonly string[], signal: AbortSignal, topN = 5): Promise<Pick[] | null> {
+export async function rankGuessesAsync(
+  candidates: readonly string[],
+  signal: AbortSignal,
+  topN = 5
+): Promise<Pick[] | null> {
   const steps = ranking(candidates, topN);
   let sliceStart = performance.now();
   for (;;) {

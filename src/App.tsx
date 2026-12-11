@@ -11,6 +11,7 @@ import { SocialsIsland } from "./os/SocialsIsland";
 import { SoundProvider, useSound } from "./os/sound";
 import { Taskbar } from "./os/Taskbar";
 import { useHashRoute } from "./os/useHashRoute";
+import { Wallpaper } from "./os/wallpapers";
 import { Window } from "./os/Window";
 import { WindowProvider, useWindows } from "./os/windowStore";
 
@@ -75,6 +76,7 @@ function Shell() {
             if (e.target === e.currentTarget) setSelected(null);
           }}
         >
+          <Wallpaper className="wallpaper" id={settings.wallpaper === "auto" ? settings.theme : settings.wallpaper} />
           <h1 className="sr-only">Shaizaan Valiyani: portfolio</h1>
           <Desktop selected={selected} onSelect={setSelected} />
           {settings.chicken && <DeskChicken deskWidth={desk.w} />}

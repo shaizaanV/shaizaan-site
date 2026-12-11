@@ -113,6 +113,18 @@
   line-height: 1.3;
 }
 
+.wall-thumb {
+  display: block;
+  height: 64px;
+  overflow: hidden;
+}
+
+.wall-thumb svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
 /* the preview sets data-theme on itself, so these vars are that theme's */
 .theme-preview {
   display: grid;

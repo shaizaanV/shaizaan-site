@@ -3,6 +3,7 @@ import { setVolume } from "../../os/audio";
 import { useMediaQuery } from "../../os/hooks";
 import { REDUCED_MOTION, THEMES, useSettings } from "../../os/settings";
 import { useSound } from "../../os/sound";
+import { Wallpaper, WALLPAPERS } from "../../os/wallpapers";
 import type { AppProps } from "../registry";
 import "./settings.css";
 
@@ -47,6 +48,25 @@ export function SettingsApp(_props: AppProps) {
               <ThemePreview theme={t.id} />
               <span className="theme-card__name">{t.label}</span>
               <span className="theme-card__blurb">{t.blurb}</span>
+            </label>
+          ))}
+        </fieldset>
+        <fieldset className="settings__themes">
+          <legend>Wallpaper</legend>
+          {[{ id: "auto" as const, label: "Match the theme" }, ...WALLPAPERS].map((w) => (
+            <label key={w.id} className="theme-card">
+              <input
+                className="sr-only"
+                type="radio"
+                name={`${id}-wallpaper`}
+                value={w.id}
+                checked={settings.wallpaper === w.id}
+                onChange={() => update({ wallpaper: w.id })}
+              />
+              <span className="wall-thumb" aria-hidden="true">
+                <Wallpaper id={w.id === "auto" ? settings.theme : w.id} />
+              </span>
+              <span className="theme-card__name">{w.label}</span>
             </label>
           ))}
         </fieldset>

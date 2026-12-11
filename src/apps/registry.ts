@@ -24,6 +24,8 @@ export interface AppProps {
   close: () => void;
 }
 
+export type AppSection = "programs" | "games" | "system";
+
 export interface AppDef {
   id: AppId;
   /** Desktop icon and Start menu label. */
@@ -35,6 +37,8 @@ export interface AppDef {
   desktop: boolean;
   /** false = hidden app (easter eggs): not in the Start menu either. */
   menu?: boolean;
+  /** Where it's listed in the Start menu. */
+  section: AppSection;
   /** Default window size in px; capped to the screen. */
   size: { w: number; h: number };
   component: ComponentType<AppProps>;
@@ -60,6 +64,7 @@ export type AppId =
 export const apps: AppDef[] = [
   {
     id: "readme",
+    section: "programs",
     label: "README.txt",
     title: "README.txt",
     icon: "doc",
@@ -69,6 +74,7 @@ export const apps: AppDef[] = [
   },
   {
     id: "projects",
+    section: "programs",
     label: "Projects",
     title: "Projects",
     icon: "folder",
@@ -78,6 +84,7 @@ export const apps: AppDef[] = [
   },
   {
     id: "about",
+    section: "programs",
     label: "About Me",
     title: "About Me",
     icon: "person",
@@ -85,10 +92,29 @@ export const apps: AppDef[] = [
     size: { w: 560, h: 560 },
     component: About,
   },
-  { id: "tv", label: "ShaizTV", title: "ShaizTV", icon: "tv", desktop: true, size: { w: 640, h: 600 }, component: Tv },
-  { id: "mail", label: "Mail", title: "Mail", icon: "mail", desktop: true, size: { w: 480, h: 560 }, component: Mail },
+  {
+    id: "tv",
+    section: "programs",
+    label: "ShaizTV",
+    title: "ShaizTV",
+    icon: "tv",
+    desktop: true,
+    size: { w: 640, h: 600 },
+    component: Tv,
+  },
+  {
+    id: "mail",
+    section: "programs",
+    label: "Mail",
+    title: "Mail",
+    icon: "mail",
+    desktop: true,
+    size: { w: 480, h: 560 },
+    component: Mail,
+  },
   {
     id: "interests",
+    section: "programs",
     label: "Interests",
     title: "Interests",
     icon: "heart",
@@ -98,6 +124,7 @@ export const apps: AppDef[] = [
   },
   {
     id: "jukebox",
+    section: "programs",
     label: "Jukebox",
     title: "Jukebox",
     icon: "cassette",
@@ -107,6 +134,7 @@ export const apps: AppDef[] = [
   },
   {
     id: "games",
+    section: "games",
     label: "Bug Sweeper",
     title: "Bug Sweeper",
     icon: "joy",
@@ -117,6 +145,7 @@ export const apps: AppDef[] = [
   // Opened from its project page (and the Start menu), not the desktop.
   {
     id: "wordle",
+    section: "games",
     label: "Wordle Solver",
     title: "Wordle Solver",
     icon: "tiles",
@@ -126,6 +155,7 @@ export const apps: AppDef[] = [
   },
   {
     id: "settings",
+    section: "system",
     label: "Settings",
     title: "Settings",
     icon: "gear",
@@ -135,6 +165,7 @@ export const apps: AppDef[] = [
   },
   {
     id: "trash",
+    section: "system",
     label: "Trash",
     title: "Trash",
     icon: "trash",
@@ -145,6 +176,7 @@ export const apps: AppDef[] = [
   // Hidden apps (easter eggs)
   {
     id: "terminal",
+    section: "system",
     label: "Terminal",
     title: "Terminal",
     icon: "terminal",
@@ -155,6 +187,7 @@ export const apps: AppDef[] = [
   },
   {
     id: "oldsite",
+    section: "system",
     label: "old_site.zip",
     title: "old_site.zip",
     icon: "zip",
@@ -165,6 +198,7 @@ export const apps: AppDef[] = [
   },
   {
     id: "notfound",
+    section: "system",
     label: "File not found",
     title: "File not found",
     icon: "floppy",

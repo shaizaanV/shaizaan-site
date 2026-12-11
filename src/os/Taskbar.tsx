@@ -1,31 +1,18 @@
-import { apps, appsById } from "../apps/registry";
-import { OS_NAME } from "./brand";
-import { useClock } from "./hooks";
-import { Menu } from "./Menu";
+import { appsById } from "../apps/registry";
 import { PixelIcon } from "./PixelIcon";
 import { useSound } from "./sound";
+import { StartMenu } from "./StartMenu";
+import "./taskbar.css";
+import { TrayClock } from "./TrayClock";
 import { useWindows } from "./windowStore";
 
-export function Taskbar({ onRestart }: { onRestart: () => void }) {
+export function Taskbar({ onRestart, onShutDown }: { onRestart: () => void; onShutDown: () => void }) {
   const wm = useWindows();
   const sound = useSound();
-  const time = useClock();
 
   return (
     <nav className="taskbar" aria-label="Taskbar">
-      <Menu
-        buttonClassName="bevel taskbar__start"
-        placement="up"
-        items={[
-          ...apps
-            .filter((app) => app.menu !== false)
-            .map((app) => ({ label: app.label, onSelect: () => wm.open(app.id) })),
-          { label: "Restart…", onSelect: onRestart },
-        ]}
-      >
-        <PixelIcon name="logo" size={18} />
-        <span className="taskbar__start-label">{OS_NAME}</span>
-      </Menu>
+      <StartMenu onRestart={onRestart} onShutDown={onShutDown} />
 
       <ul className="taskbar__tasks" aria-label="Open windows">
         {wm.windows.map((win) => {
@@ -58,7 +45,7 @@ export function Taskbar({ onRestart }: { onRestart: () => void }) {
         >
           {sound.on ? "SND ON" : "SND OFF"}
         </button>
-        <span className="taskbar__clock">{time}</span>
+        <TrayClock />
       </div>
     </nav>
   );

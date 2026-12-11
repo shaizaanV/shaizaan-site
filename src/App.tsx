@@ -7,6 +7,7 @@ import { Desktop } from "./os/Desktop";
 import { Eggs } from "./os/eggs/Eggs";
 import { useElementSize, useMediaQuery } from "./os/hooks";
 import { REDUCED_MOTION, SettingsProvider, loadSettings, useReducedMotion, useSettings } from "./os/settings";
+import { ShutDown } from "./os/ShutDown";
 import { SocialsIsland } from "./os/SocialsIsland";
 import { SoundProvider, useSound } from "./os/sound";
 import { Taskbar } from "./os/Taskbar";
@@ -39,6 +40,7 @@ function Shell() {
   const { settings } = useSettings();
   const [selected, setSelected] = useState<AppId | null>(null);
   const [booting, setBooting] = useState(shouldBoot);
+  const [shutDown, setShutDown] = useState(false);
   useHashRoute();
 
   const finishBoot = useCallback(() => {
@@ -61,9 +63,9 @@ function Shell() {
   useEffect(() => {
     const os = osRef.current;
     if (!os) return;
-    os.toggleAttribute("inert", booting);
+    os.toggleAttribute("inert", booting || shutDown);
     if (!booting) os.querySelector<HTMLElement>(".win.is-front")?.focus({ preventScroll: true });
-  }, [booting]);
+  }, [booting, shutDown]);
 
   return (
     <>
@@ -85,9 +87,23 @@ function Shell() {
             <Window key={win.id} win={win} isFront={wm.focused?.id === win.id} isMobile={isMobile} desk={desk} />
           ))}
         </main>
-        <Taskbar onRestart={restart} />
+        <Taskbar
+          onRestart={restart}
+          onShutDown={() => {
+            wm.closeAll();
+            setShutDown(true);
+          }}
+        />
       </div>
       <Eggs active={!booting} />
+      {shutDown && (
+        <ShutDown
+          onRestart={() => {
+            setShutDown(false);
+            restart();
+          }}
+        />
+      )}
       {booting && <BootScreen onDone={finishBoot} />}
     </>
   );

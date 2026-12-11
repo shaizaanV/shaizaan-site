@@ -1,0 +1,214 @@
+/* ---------- Start menu ---------- */
+
+.start {
+  position: relative;
+}
+
+.taskbar__start[aria-expanded="true"] {
+  box-shadow:
+    inset 2px 2px 0 var(--lo),
+    inset -2px -2px 0 var(--hi),
+    0 0 0 1px var(--ink);
+}
+
+.start__panel {
+  position: absolute;
+  bottom: 100%;
+  left: 0;
+  z-index: 10;
+  display: grid;
+  grid-template-columns: 30px min(270px, calc(100vw - 54px));
+  max-height: calc(100dvh - var(--taskbar-h) - 24px);
+  margin-bottom: 6px;
+  padding: 3px;
+  background: var(--chrome);
+  box-shadow:
+    inset -3px -3px 0 var(--lo),
+    inset 3px 3px 0 var(--hi),
+    0 0 0 2px var(--ink),
+    5px 5px 0 var(--shadow);
+}
+
+.start__banner {
+  padding: 10px 4px;
+  background: var(--title);
+  color: var(--title-ink);
+  font-family: var(--f-display);
+  font-size: 15px;
+  letter-spacing: 0.08em;
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+}
+
+.start__main {
+  display: grid;
+  align-content: start;
+  gap: 2px;
+  min-height: 0;
+  padding: 6px;
+  overflow-y: auto;
+}
+
+.start__search {
+  margin-bottom: 4px;
+  padding: 5px 8px;
+  border: 0;
+  background: var(--paper);
+  box-shadow:
+    inset 2px 2px 0 var(--lo),
+    inset -2px -2px 0 var(--hi);
+  color: var(--ink);
+  font: inherit;
+}
+
+.start__section h3 {
+  margin: 6px 4px 2px;
+  font-family: var(--f-display);
+  font-size: 10px;
+  font-weight: 400;
+  color: var(--muted);
+}
+
+.start__list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.start__power {
+  margin-top: 6px;
+  padding-top: 6px;
+  border-top: 2px solid var(--lo);
+}
+
+.start__item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  padding: 4px 8px;
+  border: 0;
+  background: none;
+  text-align: left;
+}
+
+.start__item:hover,
+.start__item:focus-visible {
+  outline: none;
+  background: var(--title);
+  color: var(--title-ink);
+}
+
+.start__empty {
+  margin: 4px 8px;
+  color: var(--muted);
+}
+
+/* ---------- tray clock + calendar ---------- */
+
+.tray-clock {
+  position: relative;
+}
+
+.taskbar__clock {
+  padding: 2px 4px;
+  border: 0;
+  background: none;
+  font-variant-numeric: tabular-nums;
+}
+
+.taskbar__clock[aria-expanded="true"] {
+  background: var(--paper);
+}
+
+.tray-clock__popup {
+  position: absolute;
+  right: -8px;
+  bottom: calc(100% + 10px);
+  z-index: 10;
+  padding: 8px;
+  background: var(--chrome);
+  box-shadow:
+    inset -3px -3px 0 var(--lo),
+    inset 3px 3px 0 var(--hi),
+    0 0 0 2px var(--ink),
+    5px 5px 0 var(--shadow);
+}
+
+.calendar {
+  display: grid;
+  gap: 6px;
+  padding: 6px;
+  background: var(--paper);
+}
+
+.calendar__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-family: var(--f-display);
+  font-size: 12px;
+}
+
+.calendar__head .bevel {
+  width: 26px;
+  padding: 0 !important;
+}
+
+.calendar table {
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+}
+
+.calendar th {
+  padding: 2px 0;
+  font-family: var(--f-display);
+  font-size: 10px;
+  font-weight: 400;
+  color: var(--muted);
+}
+
+.calendar td {
+  width: 30px;
+  height: 26px;
+  text-align: center;
+}
+
+.calendar td.is-today {
+  background: var(--title);
+  color: var(--title-ink);
+}
+
+/* ---------- shut down ---------- */
+
+.shutdown {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 14px;
+  padding: 24px;
+  background: var(--title);
+  color: var(--title-ink);
+  text-align: center;
+}
+
+.shutdown h2 {
+  margin: 0;
+  font-family: var(--f-display);
+  font-size: 26px;
+  font-weight: 400;
+}
+
+.shutdown p {
+  margin: 0;
+  font-size: 20px;
+}
+
+.shutdown .bevel {
+  margin-top: 10px;
+  color: var(--ink);
+}

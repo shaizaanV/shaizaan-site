@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useReducer, useRef, useState, type CSSProperties, type MouseEvent } from "react";
+import { useEffect, useMemo, useReducer, useRef, useState, type CSSProperties, type FormEvent, type MouseEvent } from "react";
 import { useSound } from "../../os/sound";
 import type { AppProps } from "../registry";
 import {
@@ -20,10 +20,17 @@ import {
 import { WORDS } from "./words";
 import "./wordleSolver.css";
 
-// Two modes, one board. Play: guess a hidden word while the solver explains its maths.
-// Solve: the original command-line tool. Enter a guess and the colours a real game gave you.
+// Three modes, one board. Play: guess a hidden word while the solver explains its maths.
+// Solve: help with a real game one guess at a time, clicking tiles to set the colours.
+// Finish: catch up on a game already in progress by typing the R/Y/G codes from the Python CLI.
 
-type Mode = "play" | "solve";
+type Mode = "play" | "solve" | "finish";
+
+const MODES: { id: Mode; label: string; param: string }[] = [
+  { id: "play", label: "Play", param: "" },
+  { id: "solve", label: "Solve a real game", param: "solve" },
+  { id: "finish", label: "Finish a game", param: "finish" },
+];
 
 interface Row {
   guess: string;
@@ -35,6 +42,11 @@ const ALL_GRAY: Mark[] = [GRAY, GRAY, GRAY, GRAY, GRAY];
 const MARK_NAMES = ["gray", "yellow", "green"] as const;
 const NEXT_MARK: Record<Mark, Mark> = { [GRAY]: YELLOW, [YELLOW]: GREEN, [GREEN]: GRAY };
 const KEY_ROWS = ["qwertyuiop", "asdfghjkl", "zxcvbnm"];
+
+// The Python's feedback letters: R = wrong (gray), Y = yellow, G = green.
+const RYG = "RYG";
+const toRyg = (code: PatternCode) => decode(code).map((m) => RYG[m]).join("");
+const fromRyg = (codes: string) => [...codes].map((c) => RYG.indexOf(c) as Mark);
 
 const bits = (b: number) => b.toFixed(2);
 const count = (n: number) => n.toLocaleString("en-US");
@@ -72,16 +84,20 @@ function usePicks(key: string, candidates: readonly string[]) {
 }
 
 export function WordleSolver({ params, setParams }: AppProps) {
-  const mode: Mode = params === "solve" ? "solve" : "play";
+  const mode: Mode = MODES.find((m) => m.param === params)?.id ?? "play";
   const { sfx } = useSound();
-  const [rowsByMode, setRowsByMode] = useState<Record<Mode, Row[]>>({ play: [], solve: [] });
+  const [rowsByMode, setRowsByMode] = useState<Record<Mode, Row[]>>({ play: [], solve: [], finish: [] });
   const [draft, setDraft] = useState("");
   const [marks, setMarks] = useState<Mark[]>(ALL_GRAY);
   const [secret, setSecret] = useState(() => randomWord());
   const [showPicks, setShowPicks] = useState(false);
   const [auto, setAuto] = useState(false);
   const [notice, setNotice] = useState<string | null>(null);
+  const [entryGuess, setEntryGuess] = useState("");
+  const [entryColors, setEntryColors] = useState("");
   const rootRef = useRef<HTMLDivElement>(null);
+  const guessRef = useRef<HTMLInputElement>(null);
+  const colorsRef = useRef<HTMLInputElement>(null);
 
   const rows = rowsByMode[mode];
   const setRows = (next: Row[]) => setRowsByMode((all) => ({ ...all, [mode]: next }));
@@ -97,16 +113,17 @@ export function WordleSolver({ params, setParams }: AppProps) {
 
   const last = rows[rows.length - 1];
   const solved = last?.pattern === SOLVED;
-  const contradiction = mode === "solve" && candidates.length === 0;
+  const contradiction = mode !== "play" && candidates.length === 0;
   const over = solved || contradiction || rows.length >= MAX_ROWS;
   const top = picks.current?.[0]?.word;
 
-  // A new mode (from the buttons or the URL) starts with an empty row.
+  // A new mode (from the buttons or the URL) starts with an empty row and the focus where typing goes.
   useEffect(() => {
     setDraft("");
     setMarks(ALL_GRAY);
     setAuto(false);
     setNotice(null);
+    (mode === "finish" ? guessRef : rootRef).current?.focus({ preventScroll: true });
   }, [mode]);
 
   const type = (letter: string) => {
@@ -145,6 +162,11 @@ export function WordleSolver({ params, setParams }: AppProps) {
     if (over) return;
     setAuto(false);
     setNotice(null);
+    if (mode === "finish") {
+      setEntryGuess(word);
+      colorsRef.current?.focus();
+      return;
+    }
     setDraft(word);
     setMarks(ALL_GRAY);
   };
@@ -152,8 +174,13 @@ export function WordleSolver({ params, setParams }: AppProps) {
   const undo = () => {
     if (!last) return;
     setRows(rows.slice(0, -1));
-    setDraft(last.guess);
-    setMarks(decode(last.pattern));
+    if (mode === "finish") {
+      setEntryGuess(last.guess);
+      setEntryColors(toRyg(last.pattern));
+    } else {
+      setDraft(last.guess);
+      setMarks(decode(last.pattern));
+    }
     setNotice(null);
   };
 
@@ -161,24 +188,62 @@ export function WordleSolver({ params, setParams }: AppProps) {
     setRows([]);
     setDraft("");
     setMarks(ALL_GRAY);
+    setEntryGuess("");
+    setEntryColors("");
     setAuto(false);
     setNotice(null);
     if (mode === "play") setSecret(randomWord(secret));
+    if (mode === "finish") guessRef.current?.focus();
+  };
+
+  // Finish mode: one guess + its R/Y/G code per row, like get_user_feedback() in the Python.
+  const onGuessInput = (value: string) => {
+    const next = value.toLowerCase().replace(/[^a-z]/g, "").slice(0, 5);
+    if (next.length === 5 && entryGuess.length < 5) colorsRef.current?.focus();
+    setEntryGuess(next);
+    setNotice(null);
+  };
+
+  const onColorsInput = (value: string) => {
+    setEntryColors(value.toUpperCase().replace(/[^RYG]/g, "").slice(0, 5));
+    setNotice(null);
+  };
+
+  const addEntry = (e: FormEvent) => {
+    e.preventDefault();
+    if (over) return;
+    if (entryGuess.length < 5) {
+      setNotice("Enter the five-letter word you guessed.");
+      guessRef.current?.focus();
+      return;
+    }
+    if (entryColors.length < 5) {
+      if (entryColors) setNotice("Colors need five letters: R, Y or G, like RGYRR.");
+      colorsRef.current?.focus();
+      return;
+    }
+    const pattern = encode(fromRyg(entryColors));
+    setRows([...rows, { guess: entryGuess, pattern }]);
+    setEntryGuess("");
+    setEntryColors("");
+    setNotice(null);
+    sfx(pattern === SOLVED ? "win" : "select");
+    guessRef.current?.focus();
   };
 
   // The physical keyboard works anywhere in this window, even after clicking its title bar.
-  const actions = useRef({ type, backspace, submit });
-  actions.current = { type, backspace, submit };
+  const actions = useRef({ type, backspace, submit, mode });
+  actions.current = { type, backspace, submit, mode };
   useEffect(() => {
     const root = rootRef.current;
     if (!root) return;
-    root.focus({ preventScroll: true });
     const scope = root.closest<HTMLElement>(".win") ?? root;
     const onKeyDown = (e: KeyboardEvent) => {
       if (e.ctrlKey || e.metaKey || e.altKey || scope.classList.contains("is-moving")) return;
       const target = e.target as HTMLElement;
       if (target.closest("input, textarea, select, [role=menu]")) return;
-      const { type, backspace, submit } = actions.current;
+      const { type, backspace, submit, mode } = actions.current;
+      if (mode === "finish") return; // that mode types into its own fields
       if (e.key === "Enter" && !target.closest("button")) submit();
       else if (e.key === "Backspace") backspace();
       else if (/^[a-z]$/i.test(e.key)) type(e.key.toLowerCase());
@@ -191,6 +256,7 @@ export function WordleSolver({ params, setParams }: AppProps) {
 
   // After a mouse click on a button, hand focus back so Enter submits instead of re-pressing it.
   const onClick = (e: MouseEvent) => {
+    if (mode === "finish") return;
     if (e.detail > 0 && (e.target as HTMLElement).closest("button")) rootRef.current?.focus({ preventScroll: true });
   };
 
@@ -252,27 +318,34 @@ export function WordleSolver({ params, setParams }: AppProps) {
     else status = `${upper(last!.guess)}: ${words(candidates.length)} left.`;
   } else {
     if (solved) status = `Solved! The word is ${upper(last!.guess)}.`;
-    else if (contradiction) status = "No words match those clues. Check your colors, then undo.";
+    else if (contradiction)
+      status =
+        mode === "finish"
+          ? "No words match those clues. Double-check your RYG inputs!"
+          : "No words match those clues. Check your colors, then undo.";
     else if (candidates.length === 1) status = `Only 1 word remains! The answer is ${upper(candidates[0]!)}.`;
     else if (over) status = `Out of rows. ${words(candidates.length)} still fit.`;
+    else if (mode === "finish")
+      status = last
+        ? `${upper(last.guess)}: ${words(candidates.length)} left. Add your next guess once you've played it.`
+        : "Partway through a game? Enter each guess you've made and its colors as R, Y or G.";
     else if (draft.length === 5) status = "Click each tile until it matches the colors you got, then press Enter.";
     else if (last) status = `${upper(last.guess)}: ${words(candidates.length)} left. Type your next guess, or pick one.`;
     else status = "Type the guess you played (or pick one), set its colors, and press Enter.";
   }
 
-  const picksVisible = mode === "solve" || showPicks;
+  const picksVisible = mode !== "play" || showPicks;
 
   return (
     <div className="wsolver" ref={rootRef} tabIndex={-1} data-typing onClick={onClick}>
       <div className="wsolver__grid">
         <div className="wsolver__bar">
           <div className="wsolver__modes" role="group" aria-label="Mode">
-            <button type="button" className="bevel" aria-pressed={mode === "play"} onClick={() => setParams("")}>
-              Play
-            </button>
-            <button type="button" className="bevel" aria-pressed={mode === "solve"} onClick={() => setParams("solve")}>
-              Solve a real game
-            </button>
+            {MODES.map((m) => (
+              <button key={m.id} type="button" className="bevel" aria-pressed={mode === m.id} onClick={() => setParams(m.param)}>
+                {m.label}
+              </button>
+            ))}
           </div>
           <div className="wsolver__actions">
             {mode === "play" ? (
@@ -291,7 +364,7 @@ export function WordleSolver({ params, setParams }: AppProps) {
                 <button type="button" className="bevel" disabled={!last} onClick={undo}>
                   Undo
                 </button>
-                <button type="button" className="bevel" disabled={!last && !draft} onClick={restart}>
+                <button type="button" className="bevel" disabled={!last && !draft && !entryGuess && !entryColors} onClick={restart}>
                   Start over
                 </button>
               </>
@@ -303,18 +376,27 @@ export function WordleSolver({ params, setParams }: AppProps) {
           {Array.from({ length: MAX_ROWS }, (_, r) => {
             const row = rows[r];
             const current = r === rows.length && !over;
-            const letters = row ? row.guess : current ? draft : "";
-            const rowMarks = row ? decode(row.pattern) : current && mode === "solve" ? marks : null;
+            const letters = row ? row.guess : current ? (mode === "finish" ? entryGuess : draft) : "";
+            // Finish mode previews the row as its R/Y/G code is typed.
+            const rowMarks: readonly (Mark | undefined)[] | null = row
+              ? decode(row.pattern)
+              : !current
+                ? null
+                : mode === "solve"
+                  ? marks
+                  : mode === "finish"
+                    ? Array.from({ length: 5 }, (_, i) => (entryColors[i] ? (RYG.indexOf(entryColors[i]!) as Mark) : undefined))
+                    : null;
             const left = row ? steps[r + 1]!.length : null;
             return (
               <li key={r} className={`wsolver__row${row ? " is-done" : ""}`} aria-hidden={!row && !current}>
                 {row && (
                   <span className="sr-only">
                     Guess {r + 1}: {upper(row.guess)}.{" "}
-                    {rowMarks!.map((m, i) => `${upper(row.guess[i]!)} ${MARK_NAMES[m]}`).join(", ")}. {words(left!)} left.
+                    {decode(row.pattern).map((m, i) => `${upper(row.guess[i]!)} ${MARK_NAMES[m]}`).join(", ")}. {words(left!)} left.
                   </span>
                 )}
-                {current && <span className="sr-only">Guess {r + 1}: {draft ? upper(draft) : "empty"}.</span>}
+                {current && <span className="sr-only">Guess {r + 1}: {letters ? upper(letters) : "empty"}.</span>}
                 {Array.from({ length: 5 }, (_, i) => {
                   const ch = letters[i] ?? "";
                   const mark = rowMarks && ch ? rowMarks[i] : undefined;
@@ -394,37 +476,77 @@ export function WordleSolver({ params, setParams }: AppProps) {
           {status}
         </p>
 
-        <div className="wsolver__keys" aria-label="Keyboard" role="group">
-          {KEY_ROWS.map((keys, r) => (
-            <div key={keys} className="wsolver__keyrow">
-              {r === 2 && (
-                <button type="button" className="bevel wsolver__key wsolver__key--wide" onClick={() => submit()}>
-                  Enter
-                </button>
-              )}
-              {[...keys].map((k) => {
-                const m = keyMarks.get(k);
-                return (
-                  <button
-                    key={k}
-                    type="button"
-                    className="bevel wsolver__key"
-                    data-mark={m}
-                    aria-label={m === undefined ? upper(k) : `${upper(k)}, ${MARK_NAMES[m]}`}
-                    onClick={() => type(k)}
-                  >
-                    {k}
+        {mode === "finish" ? (
+          <form className="wsolver__entry" onSubmit={addEntry}>
+            <label className="wsolver__field">
+              <span>Your guess</span>
+              <input
+                ref={guessRef}
+                value={entryGuess}
+                onChange={(e) => onGuessInput(e.target.value)}
+                disabled={over}
+                maxLength={5}
+                placeholder="crane"
+                autoComplete="off"
+                autoCapitalize="none"
+                spellCheck={false}
+              />
+            </label>
+            <label className="wsolver__field">
+              <span>Colors (R, Y, G)</span>
+              <input
+                ref={colorsRef}
+                value={entryColors}
+                onChange={(e) => onColorsInput(e.target.value)}
+                disabled={over}
+                maxLength={5}
+                placeholder="RGYRR"
+                autoComplete="off"
+                autoCapitalize="characters"
+                spellCheck={false}
+                aria-describedby="wsolver-ryg"
+              />
+            </label>
+            <button type="submit" className="bevel primary" disabled={over}>
+              Add guess
+            </button>
+            <p id="wsolver-ryg" className="wsolver__legend muted">
+              <span>R = wrong (not in the word)</span> · <span>Y = yellow (wrong spot)</span> · <span>G = green (right spot)</span>
+            </p>
+          </form>
+        ) : (
+          <div className="wsolver__keys" aria-label="Keyboard" role="group">
+            {KEY_ROWS.map((keys, r) => (
+              <div key={keys} className="wsolver__keyrow">
+                {r === 2 && (
+                  <button type="button" className="bevel wsolver__key wsolver__key--wide" onClick={() => submit()}>
+                    Enter
                   </button>
-                );
-              })}
-              {r === 2 && (
-                <button type="button" className="bevel wsolver__key wsolver__key--wide" aria-label="Delete letter" onClick={backspace}>
-                  Del
-                </button>
-              )}
-            </div>
-          ))}
-        </div>
+                )}
+                {[...keys].map((k) => {
+                  const m = keyMarks.get(k);
+                  return (
+                    <button
+                      key={k}
+                      type="button"
+                      className="bevel wsolver__key"
+                      data-mark={m}
+                      aria-label={m === undefined ? upper(k) : `${upper(k)}, ${MARK_NAMES[m]}`}
+                      onClick={() => type(k)}
+                    >
+                      {k}
+                    </button>
+                  );
+                })}
+                {r === 2 && (
+                  <button type="button" className="bevel wsolver__key wsolver__key--wide" aria-label="Delete letter" onClick={backspace}>
+                    Del
+                  </button>
+                )}
+              </div>
+            ))}
+          </div>
+        )}
       </div>
     </div>
   );

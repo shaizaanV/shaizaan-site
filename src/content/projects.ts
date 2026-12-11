@@ -76,7 +76,8 @@ const allProjects: Project[] = [
         heading: "On this site",
         paragraphs: [
           "The version here is a TypeScript port of the Python that runs in your browser, and it recommends exactly the same words. Play gives you a hidden word with the solver's notes next to the board: how many bits each guess was expected to give, and how many it actually did.",
-          "Solve a real game works like the original command-line tool: type in the guess you made and the colors Wordle gave you, and it tells you what to guess next.",
+          "Solve a real game helps one guess at a time: type in the guess you made, click the tiles to match the colors Wordle gave you, and it tells you what to guess next.",
+          "Finish a game uses the same R/Y/G codes as the original command-line tool (R = wrong, Y = yellow, G = green). If you're already partway through a game, type in each guess with its code, like CRANE RGYRR, and it picks up from there.",
         ],
       },
     ],

@@ -301,6 +301,66 @@ button.wsolver__tile:focus-visible {
   color: var(--title-ink);
 }
 
+/* ---------- finish mode: R/Y/G entry ---------- */
+
+.wsolver__entry {
+  grid-area: keys;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  justify-content: center;
+  gap: 10px 12px;
+}
+
+.wsolver__field {
+  display: grid;
+  gap: 4px;
+}
+
+.wsolver__field span {
+  font-family: var(--f-display);
+  font-size: 11px;
+  color: var(--muted);
+}
+
+.wsolver__field input {
+  width: 7.2em;
+  padding: 6px 8px;
+  border: 0;
+  background: var(--paper);
+  box-shadow: inset 2px 2px 0 var(--lo), inset -2px -2px 0 var(--chrome);
+  color: var(--ink);
+  font-family: var(--f-display);
+  font-size: 20px;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+}
+
+.wsolver__field input::placeholder {
+  color: color-mix(in srgb, var(--muted) 55%, var(--paper));
+}
+
+.wsolver__field input:disabled {
+  background: var(--chrome);
+}
+
+.wsolver__entry .bevel {
+  padding: 7px 14px;
+  font-size: 15px;
+}
+
+.wsolver__legend {
+  flex-basis: 100%;
+  margin: 0 !important;
+  max-width: none !important;
+  text-align: center;
+  font-size: 14px;
+}
+
+.wsolver__legend span {
+  white-space: nowrap;
+}
+
 /* narrow windows and phones: notes go under the board */
 @container (max-width: 560px) {
   /* the keyboard stays right under the board; the notes go last */

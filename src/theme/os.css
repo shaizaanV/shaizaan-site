@@ -234,7 +234,21 @@ button.bevel[aria-pressed="true"] {
 
 @keyframes win-in {
   from {
-    transform: scale(0.96);
+    transform: translateY(10px) scale(0.92);
+    opacity: 0;
+  }
+}
+
+@keyframes win-close {
+  to {
+    transform: scale(0.92);
+    opacity: 0;
+  }
+}
+
+@keyframes win-minimize {
+  to {
+    transform: translateY(45%) scale(0.5);
     opacity: 0;
   }
 }
@@ -244,14 +258,23 @@ button.bevel[aria-pressed="true"] {
   display: flex;
   flex-direction: column;
   max-width: 100%;
-  padding: 3px;
+  padding: 4px;
   background: var(--chrome);
   box-shadow:
-    inset -2px -2px 0 var(--lo),
-    inset 2px 2px 0 var(--hi),
-    0 0 0 1px var(--ink),
-    4px 4px 0 var(--shadow);
-  animation: win-in 0.12s ease-out;
+    inset -3px -3px 0 var(--lo),
+    inset 3px 3px 0 var(--hi),
+    0 0 0 2px var(--ink),
+    6px 6px 0 var(--shadow);
+  animation: win-in 0.15s cubic-bezier(0.2, 0.9, 0.3, 1.2);
+}
+
+/* the store removes (or hides) the window when these end: LEAVE_MS in windowStore.tsx */
+.win.is-leaving-close {
+  animation: win-close 0.15s ease-in forwards;
+}
+
+.win.is-leaving-minimize {
+  animation: win-minimize 0.15s ease-in forwards;
 }
 
 .win:focus {
@@ -272,8 +295,8 @@ button.bevel[aria-pressed="true"] {
   display: flex;
   align-items: center;
   gap: 4px;
-  min-height: 28px;
-  padding: 2px;
+  min-height: 30px;
+  padding: 3px;
   background: var(--title-off);
   color: var(--title-off-ink);
   font-family: var(--f-display);
@@ -284,8 +307,24 @@ button.bevel[aria-pressed="true"] {
 }
 
 .win.is-front .win__bar {
-  background: var(--title);
+  background-color: var(--title);
+  /* grip stripes in the empty part of the active title bar; the title text sits on a solid plate */
+  background-image: repeating-linear-gradient(
+    180deg,
+    color-mix(in srgb, var(--title-ink) 28%, transparent) 0 2px,
+    transparent 2px 5px
+  );
+  background-size: 100% 15px;
+  background-position: 0 center;
+  background-repeat: repeat-x;
   color: var(--title-ink);
+}
+
+.win.is-front .win__title {
+  flex: 0 1 auto;
+  margin-right: auto;
+  padding: 0 8px 0 4px;
+  background: var(--title);
 }
 
 .win.is-front .win__bar :focus-visible,

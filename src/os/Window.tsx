@@ -91,6 +91,8 @@ export function Window({ win, isFront, isMobile, desk }: WindowProps) {
       return;
     }
     if (e.key === "Escape") {
+      // Inside a text field, Escape belongs to the field (it shouldn't throw away a half-written email).
+      if ((e.target as HTMLElement).closest("input, textarea, select, [contenteditable='true']")) return;
       e.stopPropagation();
       wm.close(win.id);
     }
@@ -116,7 +118,13 @@ export function Window({ win, isFront, isMobile, desk }: WindowProps) {
   ];
 
   const AppComponent = app.component;
-  const classes = ["win", isFront && "is-front", maximized && "is-max", moving && "is-moving"]
+  const classes = [
+    "win",
+    isFront && "is-front",
+    maximized && "is-max",
+    moving && "is-moving",
+    win.leaving && `is-leaving-${win.leaving}`,
+  ]
     .filter(Boolean)
     .join(" ");
 
@@ -129,7 +137,12 @@ export function Window({ win, isFront, isMobile, desk }: WindowProps) {
       tabIndex={-1}
       hidden={win.minimized}
       style={maximized ? { zIndex: win.z } : { left: x, top: y, width: w, height: h, zIndex: win.z }}
+      inert={!!win.leaving}
       onPointerDown={() => wm.focus(win.id)}
+      // Tabbing into a window behind another brings it to the front, so focus is never hidden.
+      onFocus={() => {
+        if (!isFront) wm.focus(win.id);
+      }}
       onKeyDown={onKeyDown}
     >
       <div
